@@ -1,0 +1,2710 @@
+{
+  "pap": {
+    "@_name": "Lohnsteuer2026",
+    "@_version": "1.0",
+    "@_versionNummer": "1.0"
+  },
+  "inputs": [
+    {
+      "@_name": "af",
+      "@_type": "int",
+      "@_default": "1",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "1, wenn die Anwendung des Faktorverfahrens gewählt wurden (nur in Steuerklasse IV)"
+    },
+    {
+      "@_name": "AJAHR",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Auf die Vollendung des 64. Lebensjahres folgende Kalenderjahr (erforderlich, wenn ALTER1=1)"
+    },
+    {
+      "@_name": "ALTER1",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "1, wenn das 64. Lebensjahr zu Beginn des Kalenderjahres vollendet wurde, in dem der Lohnzahlungszeitraum endet (§ 24 a EStG), sonst = 0"
+    },
+    {
+      "@_name": "ALV",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der Arbeitslosenversicherung pflichtversichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0"
+    },
+    {
+      "@_name": "f",
+      "@_type": "double",
+      "@_default": "1.0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "eingetragener Faktor mit drei Nachkommastellen"
+    },
+    {
+      "@_name": "JFREIB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Jahresfreibetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)"
+    },
+    {
+      "@_name": "JHINZU",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Jahreshinzurechnungsbetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)"
+    },
+    {
+      "@_name": "JRE4",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Voraussichtlicher Jahresarbeitslohn ohne sonstige Bezüge (d.h. auch ohne die zu besteuernden Vorteile bei Vermögensbeteiligungen, § 19a Absatz 4 EStG) in Cent. Anmerkung: Die Eingabe dieses Feldes (ggf. 0) ist erforderlich bei Eingaben zu sonstigen Bezügen (Feld SONSTB). Sind in einem vorangegangenen Abrechnungszeitraum bereits sonstige Bezüge gezahlt worden, so sind sie dem voraussichtlichen Jahresarbeitslohn hinzuzurechnen. Gleiches gilt für zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG)."
+    },
+    {
+      "@_name": "JRE4ENT",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "In JRE4 enthaltene Entschädigungen nach § 24 Nummer 1 EStG und zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG) in Cent"
+    },
+    {
+      "@_name": "JVBEZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "In JRE4 enthaltene Versorgungsbezüge in Cent (ggf. 0)"
+    },
+    {
+      "@_name": "KRV",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der gesetzlichen Rentenversicherung oder einer berufsständischen Versorgungseinrichtung pflichtversichert oder bei Befreiung von der Versicherungspflicht freiwillig versichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0"
+    },
+    {
+      "@_name": "KVZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Kassenindividueller Zusatzbeitragssatz bei einem gesetzlich krankenversicherten Arbeitnehmer in Prozent (bspw. 2,50 für 2,50 %) mit 2 Dezimalstellen. Es ist der volle Zusatzbeitragssatz anzugeben. Die Aufteilung in Arbeitnehmer- und Arbeitgeber- anteil erfolgt im Programmablauf."
+    },
+    {
+      "@_name": "LZZ",
+      "@_type": "int",
+      "@_default": "1",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Lohnzahlungszeitraum: 1 = Jahr 2 = Monat 3 = Woche 4 = Tag"
+    },
+    {
+      "@_name": "LZZFREIB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Freibetrag für den Lohnzahlungszeitraum in Cent"
+    },
+    {
+      "@_name": "LZZHINZU",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Hinzurechnungsbetrag für den Lohnzahlungszeitraum in Cent"
+    },
+    {
+      "@_name": "MBV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Nicht zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) in Cent"
+    },
+    {
+      "@_name": "PKPV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Dem Arbeitgeber mitgeteilte Beiträge des Arbeitnehmers für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben"
+    },
+    {
+      "@_name": "PKPVAGZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Arbeitgeberzuschuss für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben"
+    },
+    {
+      "@_name": "PKV",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Krankenversicherung: 0 = gesetzlich krankenversicherte Arbeitnehmer 1 = ausschließlich privat krankenversicherte Arbeitnehmer"
+    },
+    {
+      "@_name": "PVA",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Zahl der beim Arbeitnehmer zu berücksichtigenden Beitragsabschläge in der sozialen Pflegeversicherung bei mehr als einem Kind 0 = kein Abschlag 1 = Beitragsabschlag für das 2. Kind 2 = Beitragsabschläge für das 2. und 3. Kind 3 = Beitragsabschläge für 2. bis 4. Kinder 4 = Beitragsabschläge für 2. bis 5. oder mehr Kinder"
+    },
+    {
+      "@_name": "PVS",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "1, wenn bei der sozialen Pflegeversicherung die Besonderheiten in Sachsen zu berücksichtigen sind bzw. zu berücksichtigen wären"
+    },
+    {
+      "@_name": "PVZ",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "1, wenn er der Arbeitnehmer den Zuschlag zur sozialen Pflegeversicherung zu zahlen hat"
+    },
+    {
+      "@_name": "R",
+      "@_type": "int",
+      "@_tsType": "number",
+      "@_optional": false,
+      "@_doc": "Religionsgemeinschaft des Arbeitnehmers lt. elektronischer Lohnsteuerabzugsmerkmale oder der Bescheinigung für den Lohnsteuerabzug 2026 (bei keiner Religionszugehörigkeit = 0)"
+    },
+    {
+      "@_name": "RE4",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Steuerpflichtiger Arbeitslohn für den Lohnzahlungszeitraum vor Berücksichtigung des Versorgungsfreibetrags und des Zuschlags zum Versorgungsfreibetrag, des Altersentlastungsbetrags und des als elektronisches Lohnsteuerabzugsmerkmal festgestellten oder in der Bescheinigung für den Lohnsteuerabzug 2026 für den Lohnzahlungszeitraum eingetragenen Freibetrags bzw. Hinzurechnungsbetrags in Cent"
+    },
+    {
+      "@_name": "SONSTB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Sonstige Bezüge einschließlich zu besteuernde Vorteile bei Vermögensbeteiligungen und Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen, in Cent (ggf. 0)"
+    },
+    {
+      "@_name": "SONSTENT",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "In SONSTB enthaltene Entschädigungen nach § 24 Nummer 1 EStG sowie zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG), in Cent"
+    },
+    {
+      "@_name": "STERBE",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen (in SONSTB enthalten), in Cent"
+    },
+    {
+      "@_name": "STKL",
+      "@_type": "int",
+      "@_default": "1",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Steuerklasse: 1 = I 2 = II 3 = III 4 = IV 5 = V 6 = VI"
+    },
+    {
+      "@_name": "VBEZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "In RE4 enthaltene Versorgungsbezüge in Cent (ggf. 0) ggf. unter Berücksichtigung einer geänderten Bemessungsgrundlage nach § 19 Absatz 2 Satz 10 und 11 EStG"
+    },
+    {
+      "@_name": "VBEZM",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Versorgungsbezug im Januar 2005 bzw. für den ersten vollen Monat, wenn der Versorgungsbezug erstmalig nach Januar 2005 gewährt wurde, in Cent"
+    },
+    {
+      "@_name": "VBEZS",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Voraussichtliche Sonderzahlungen von Versorgungsbezügen im Kalenderjahr des Versorgungsbeginns bei Versorgungsempfängern ohne Sterbegeld, Kapitalauszahlungen/Abfindungen in Cent"
+    },
+    {
+      "@_name": "VBS",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "In SONSTB enthaltene Versorgungsbezüge einschließlich Sterbegeld in Cent (ggf. 0)"
+    },
+    {
+      "@_name": "VJAHR",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Jahr, in dem der Versorgungsbezug erstmalig gewährt wurde; werden mehrere Versorgungsbezüge gezahlt, wird aus Vereinfachungsgründen für die Berechnung das Jahr des ältesten erstmaligen Bezugs herangezogen; auf die Möglichkeit der getrennten Abrechnung verschiedenartiger Bezüge (§ 39e Absatz 5a EStG) wird im Übrigen verwiesen"
+    },
+    {
+      "@_name": "ZKF",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_optional": true,
+      "@_doc": "Zahl der Freibeträge für Kinder (eine Dezimalstelle, nur bei Steuerklassen I, II, III und IV)"
+    },
+    {
+      "@_name": "ZMVB",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_optional": true,
+      "@_doc": "Zahl der Monate, für die Versorgungsbezüge gezahlt werden [nur erforderlich bei Jahresberechnung (LZZ = 1)]"
+    }
+  ],
+  "outputs": [
+    {
+      "type": "STANDARD",
+      "outputs": [
+        {
+          "@_name": "BK",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Bemessungsgrundlage für die Kirchenlohnsteuer in Cent"
+        },
+        {
+          "@_name": "BKS",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Bemessungsgrundlage der sonstigen Bezüge für die Kirchenlohnsteuer in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern BK (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt."
+        },
+        {
+          "@_name": "LSTLZZ",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Für den Lohnzahlungszeitraum einzubehaltende Lohnsteuer in Cent"
+        },
+        {
+          "@_name": "SOLZLZZ",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Für den Lohnzahlungszeitraum einzubehaltender Solidaritätszuschlag in Cent"
+        },
+        {
+          "@_name": "SOLZS",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Solidaritätszuschlag für sonstige Bezüge in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern SOLZLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt."
+        },
+        {
+          "@_name": "STS",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Lohnsteuer für sonstige Bezüge in Cent Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern LSTLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt."
+        }
+      ]
+    },
+    {
+      "type": "DBA",
+      "outputs": [
+        {
+          "@_name": "VFRB",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Verbrauchter Freibetrag bei Berechnung des laufenden Arbeitslohns, in Cent"
+        },
+        {
+          "@_name": "VFRBS1",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Verbrauchter Freibetrag bei Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent"
+        },
+        {
+          "@_name": "VFRBS2",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Verbrauchter Freibetrag bei Berechnung der sonstigen Bezüge, in Cent"
+        },
+        {
+          "@_name": "WVFRB",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des laufenden Arbeitslohns, in Cent"
+        },
+        {
+          "@_name": "WVFRBO",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent"
+        },
+        {
+          "@_name": "WVFRBM",
+          "@_type": "BigDecimal",
+          "@_default": "Decimal(0)",
+          "@_tsType": "Decimal",
+          "@_doc": "Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung der sonstigen Bezüge, in Cent"
+        }
+      ]
+    }
+  ],
+  "internals": [
+    {
+      "@_name": "ALTE",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Altersentlastungsbetrag in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ANP",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Arbeitnehmer-Pauschbetrag/Werbungskosten-Pauschbetrag in Euro"
+    },
+    {
+      "@_name": "ANTEIL1",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf den Lohnzahlungszeitraum entfallender Anteil von Jahreswerten auf ganze Cent abgerundet"
+    },
+    {
+      "@_name": "AVSATZAN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Beitragssatz des Arbeitnehmers zur Arbeitslosenversicherung (4 Dezimalstellen)"
+    },
+    {
+      "@_name": "BBGKVPV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Beitragsbemessungsgrenze in der gesetzlichen Krankenversicherung und der sozialen Pflegeversicherung in Euro"
+    },
+    {
+      "@_name": "BBGRVALV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Allgemeine Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung und Arbeitslosenversicherung in Euro"
+    },
+    {
+      "@_name": "BMG",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Bemessungsgrundlage für Altersentlastungsbetrag in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "DIFF",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Differenz zwischen ST1 und ST2 in Euro"
+    },
+    {
+      "@_name": "EFA",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Entlastungsbetrag für Alleinerziehende in Euro"
+    },
+    {
+      "@_name": "FVB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "FVBSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen) für die Berechnung der Lohnsteuer beim sonstigen Bezug"
+    },
+    {
+      "@_name": "FVBZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zuschlag zum Versorgungsfreibetrag in Euro"
+    },
+    {
+      "@_name": "FVBZSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zuschlag zum Versorgungsfreibetrag in Euro für die Berechnung der Lohnsteuer beim sonstigen Bezug"
+    },
+    {
+      "@_name": "GFB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Grundfreibetrag in Euro"
+    },
+    {
+      "@_name": "HBALTE",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Maximaler Altersentlastungsbetrag in Euro"
+    },
+    {
+      "@_name": "HFVB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Maßgeblicher maximaler Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "HFVBZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Maßgeblicher maximaler Zuschlag zum Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "HFVBZSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Maßgeblicher maximaler Zuschlag zum Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen) für die Berechnung der Lohnsteuer für den sonstigen Bezug"
+    },
+    {
+      "@_name": "HOCH",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro"
+    },
+    {
+      "@_name": "J",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_doc": "Nummer der Tabellenwerte für Versorgungsparameter"
+    },
+    {
+      "@_name": "JBMG",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Jahressteuer nach § 51a EStG, aus der Solidaritätszuschlag und Bemessungsgrundlage für die Kirchenlohnsteuer ermittelt werden in Euro"
+    },
+    {
+      "@_name": "JLFREIB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechneter LZZFREIB in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "JLHINZU",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnete LZZHINZU in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "JW",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Jahreswert, dessen Anteil für einen Lohnzahlungszeitraum in UPANTEIL errechnet werden soll in Cent"
+    },
+    {
+      "@_name": "K",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_doc": "Nummer der Tabellenwerte für Parameter bei Altersentlastungsbetrag"
+    },
+    {
+      "@_name": "KFB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Summe der Freibeträge für Kinder in Euro"
+    },
+    {
+      "@_name": "KVSATZAN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Beitragssatz des Arbeitnehmers zur Krankenversicherung (5 Dezimalstellen)"
+    },
+    {
+      "@_name": "KZTAB",
+      "@_type": "int",
+      "@_default": "0",
+      "@_tsType": "number",
+      "@_doc": "Kennzahl für die Einkommensteuer-Tabellenart: 1 = Grundtarif 2 = Splittingverfahren"
+    },
+    {
+      "@_name": "LSTJAHR",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Jahreslohnsteuer in Euro"
+    },
+    {
+      "@_name": "LSTOSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfelder der Jahreslohnsteuer in Cent"
+    },
+    {
+      "@_name": "LSTSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "MIST",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Mindeststeuer für die Steuerklassen V und VI in Euro"
+    },
+    {
+      "@_name": "PKPVAGZJ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreswert hochgerechneter Arbeitgeberzuschuss für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "PVSATZAN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Beitragssatz des Arbeitnehmers zur Pflegeversicherung (6 Dezimalstellen)"
+    },
+    {
+      "@_name": "RVSATZAN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Beitragssatz des Arbeitnehmers in der allgemeinen gesetzlichen Rentenversicherung (4 Dezimalstellen)"
+    },
+    {
+      "@_name": "RW",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Rechenwert in Gleitkommadarstellung"
+    },
+    {
+      "@_name": "SAP",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Sonderausgaben-Pauschbetrag in Euro"
+    },
+    {
+      "@_name": "SOLZFREI",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Freigrenze für den Solidaritätszuschlag in Euro"
+    },
+    {
+      "@_name": "SOLZJ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Solidaritätszuschlag auf die Jahreslohnsteuer in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "SOLZMIN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenwert für den Solidaritätszuschlag auf die Jahreslohnsteuer in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "SOLZSBMG",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Bemessungsgrundlage des Solidaritätszuschlags zur Prüfung der Freigrenze beim Solidaritätszuschlag für sonstige Bezüge in Euro"
+    },
+    {
+      "@_name": "SOLZSZVE",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zu versteuerndes Einkommen für die Ermittlung der Bemessungsgrundlage des Solidaritätszuschlags zur Prüfung der Freigrenze beim Solidaritätszuschlag für sonstige Bezüge in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ST",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Tarifliche Einkommensteuer in Euro"
+    },
+    {
+      "@_name": "ST1",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Tarifliche Einkommensteuer auf das 1,25-fache ZX in Euro"
+    },
+    {
+      "@_name": "ST2",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Tarifliche Einkommensteuer auf das 0,75-fache ZX in Euro"
+    },
+    {
+      "@_name": "VBEZB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Bemessungsgrundlage für den Versorgungsfreibetrag in Cent"
+    },
+    {
+      "@_name": "VBEZBSO",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Bemessungsgrundlage für den Versorgungsfreibetrag in Cent für den sonstigen Bezug"
+    },
+    {
+      "@_name": "VERGL",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro"
+    },
+    {
+      "@_name": "VSPHB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf den Höchstbetrag begrenzte Beiträge zur Arbeitslosenversicherung einschließlich Kranken- und Pflegeversicherung in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "VSP",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Vorsorgepauschale mit Teilbeträgen für die Rentenversicherung sowie die gesetzliche Kranken- und soziale Pflegeversicherung nach fiktiven Beträgen oder ggf. für die private Basiskrankenversicherung und private Pflege-Pflichtversicherung in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "VSPN",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Vorsorgepauschale mit Teilbeträgen für die Rentenversicherung sowie auf den Höchstbetrag begrenzten Teilbeträgen für die Arbeitslosen-, Kranken- und Pflegeversicherung in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "VSPALV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Teilbetrag für die Arbeitslosenversicherung bei der Berechnung der Vorsorgepauschale in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "VSPKVPV",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Vorsorgepauschale mit Teilbeträgen für die gesetzliche Kranken- und soziale Pflegeversicherung nach fiktiven Beträgen oder ggf. für die private Basiskrankenversicherung und private Pflege-Pflichtversicherung in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "VSPR",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Teilbetrag für die Rentenversicherung bei der Berechnung der Vorsorgepauschale in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "W1STKL5",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Erster Grenzwert in Steuerklasse V/VI in Euro"
+    },
+    {
+      "@_name": "W2STKL5",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zweiter Grenzwert in Steuerklasse V/VI in Euro"
+    },
+    {
+      "@_name": "W3STKL5",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Dritter Grenzwert in Steuerklasse V/VI in Euro"
+    },
+    {
+      "@_name": "X",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zu versteuerndes Einkommen gem. § 32a Absatz 1 und 5 EStG in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "Y",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Gem. § 32a Absatz 1 EStG (6 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZRE4",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnetes RE4 in Euro, Cent (2 Dezimalstellen) nach Abzug der Freibeträge nach § 39 b Absatz 2 Satz 3 und 4 EStG"
+    },
+    {
+      "@_name": "ZRE4J",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnetes RE4 in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZRE4VP",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnetes RE4, ggf. nach Abzug der Entschädigungen i.S.d. § 24 Nummer 1 EStG in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZRE4VPR",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfeld zu ZRE4VP für die Begrenzung auf die jeweilige Beitragsbemessungsgrenze in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZTABFB",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Feste Tabellenfreibeträge (ohne Vorsorgepauschale) in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZVBEZ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnetes VBEZ abzüglich FVB in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZVBEZJ",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Auf einen Jahreslohn hochgerechnetes VBEZ in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZVE",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zu versteuerndes Einkommen in Euro, Cent (2 Dezimalstellen)"
+    },
+    {
+      "@_name": "ZX",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro"
+    },
+    {
+      "@_name": "ZZX",
+      "@_type": "BigDecimal",
+      "@_default": "Decimal(0)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro"
+    }
+  ],
+  "constants": [
+    {
+      "@_name": "TAB1",
+      "@_type": "BigDecimal[]",
+      "@_value": "[Decimal(0), Decimal(0.4), Decimal(0.384), Decimal(0.368), Decimal(0.352), Decimal(0.336), Decimal(0.32), Decimal(0.304), Decimal(0.288), Decimal(0.272), Decimal(0.256), Decimal(0.24), Decimal(0.224), Decimal(0.208), Decimal(0.192), Decimal(0.176), Decimal(0.16), Decimal(0.152), Decimal(0.144), Decimal(0.14), Decimal(0.136), Decimal(0.132), Decimal(0.128), Decimal(0.124), Decimal(0.12), Decimal(0.116), Decimal(0.112), Decimal(0.108), Decimal(0.104), Decimal(0.1), Decimal(0.096), Decimal(0.092), Decimal(0.088), Decimal(0.084), Decimal(0.08), Decimal(0.076), Decimal(0.072), Decimal(0.068), Decimal(0.064), Decimal(0.06), Decimal(0.056), Decimal(0.052), Decimal(0.048), Decimal(0.044), Decimal(0.04), Decimal(0.036), Decimal(0.032), Decimal(0.028), Decimal(0.024), Decimal(0.02), Decimal(0.016), Decimal(0.012), Decimal(0.008), Decimal(0.004), Decimal(0)]",
+      "@_tsType": "Decimal[]",
+      "@_doc": "Tabelle für die Prozentsätze des Versorgungsfreibetrags"
+    },
+    {
+      "@_name": "TAB2",
+      "@_type": "BigDecimal[]",
+      "@_value": "[Decimal(0), Decimal(3000), Decimal(2880), Decimal(2760), Decimal(2640), Decimal(2520), Decimal(2400), Decimal(2280), Decimal(2160), Decimal(2040), Decimal(1920), Decimal(1800), Decimal(1680), Decimal(1560), Decimal(1440), Decimal(1320), Decimal(1200), Decimal(1140), Decimal(1080), Decimal(1050), Decimal(1020), Decimal(990), Decimal(960), Decimal(930), Decimal(900), Decimal(870), Decimal(840), Decimal(810), Decimal(780), Decimal(750), Decimal(720), Decimal(690), Decimal(660), Decimal(630), Decimal(600), Decimal(570), Decimal(540), Decimal(510), Decimal(480), Decimal(450), Decimal(420), Decimal(390), Decimal(360), Decimal(330), Decimal(300), Decimal(270), Decimal(240), Decimal(210), Decimal(180), Decimal(150), Decimal(120), Decimal(90), Decimal(60), Decimal(30), Decimal(0)]",
+      "@_tsType": "Decimal[]",
+      "@_doc": "Tabelle für die Höchstbeträge des Versorgungsfreibetrags"
+    },
+    {
+      "@_name": "TAB3",
+      "@_type": "BigDecimal[]",
+      "@_value": "[Decimal(0), Decimal(900), Decimal(864), Decimal(828), Decimal(792), Decimal(756), Decimal(720), Decimal(684), Decimal(648), Decimal(612), Decimal(576), Decimal(540), Decimal(504), Decimal(468), Decimal(432), Decimal(396), Decimal(360), Decimal(342), Decimal(324), Decimal(315), Decimal(306), Decimal(297), Decimal(288), Decimal(279), Decimal(270), Decimal(261), Decimal(252), Decimal(243), Decimal(234), Decimal(225), Decimal(216), Decimal(207), Decimal(198), Decimal(189), Decimal(180), Decimal(171), Decimal(162), Decimal(153), Decimal(144), Decimal(135), Decimal(126), Decimal(117), Decimal(108), Decimal(99), Decimal(90), Decimal(81), Decimal(72), Decimal(63), Decimal(54), Decimal(45), Decimal(36), Decimal(27), Decimal(18), Decimal(9), Decimal(0)]",
+      "@_tsType": "Decimal[]",
+      "@_doc": "Tabelle für die Zuschläge zum Versorgungsfreibetrag"
+    },
+    {
+      "@_name": "TAB4",
+      "@_type": "BigDecimal[]",
+      "@_value": "[Decimal(0), Decimal(0.4), Decimal(0.384), Decimal(0.368), Decimal(0.352), Decimal(0.336), Decimal(0.32), Decimal(0.304), Decimal(0.288), Decimal(0.272), Decimal(0.256), Decimal(0.24), Decimal(0.224), Decimal(0.208), Decimal(0.192), Decimal(0.176), Decimal(0.16), Decimal(0.152), Decimal(0.144), Decimal(0.14), Decimal(0.136), Decimal(0.132), Decimal(0.128), Decimal(0.124), Decimal(0.12), Decimal(0.116), Decimal(0.112), Decimal(0.108), Decimal(0.104), Decimal(0.1), Decimal(0.096), Decimal(0.092), Decimal(0.088), Decimal(0.084), Decimal(0.08), Decimal(0.076), Decimal(0.072), Decimal(0.068), Decimal(0.064), Decimal(0.06), Decimal(0.056), Decimal(0.052), Decimal(0.048), Decimal(0.044), Decimal(0.04), Decimal(0.036), Decimal(0.032), Decimal(0.028), Decimal(0.024), Decimal(0.02), Decimal(0.016), Decimal(0.012), Decimal(0.008), Decimal(0.004), Decimal(0)]",
+      "@_tsType": "Decimal[]",
+      "@_doc": "Tabelle für die Höchstbeträge des Altersentlastungsbetrags"
+    },
+    {
+      "@_name": "TAB5",
+      "@_type": "BigDecimal[]",
+      "@_value": "[Decimal(0), Decimal(1900), Decimal(1824), Decimal(1748), Decimal(1672), Decimal(1596), Decimal(1520), Decimal(1444), Decimal(1368), Decimal(1292), Decimal(1216), Decimal(1140), Decimal(1064), Decimal(988), Decimal(912), Decimal(836), Decimal(760), Decimal(722), Decimal(684), Decimal(665), Decimal(646), Decimal(627), Decimal(608), Decimal(589), Decimal(570), Decimal(551), Decimal(532), Decimal(513), Decimal(494), Decimal(475), Decimal(456), Decimal(437), Decimal(418), Decimal(399), Decimal(380), Decimal(361), Decimal(342), Decimal(323), Decimal(304), Decimal(285), Decimal(266), Decimal(247), Decimal(228), Decimal(209), Decimal(190), Decimal(171), Decimal(152), Decimal(133), Decimal(114), Decimal(95), Decimal(76), Decimal(57), Decimal(38), Decimal(19), Decimal(0)]",
+      "@_tsType": "Decimal[]",
+      "@_doc": "Tabelle fuer die Hächstbeträge des Altersentlastungsbetrags"
+    },
+    {
+      "@_name": "ZAHL1",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(1)",
+      "@_tsType": "Decimal",
+      "@_doc": "Zahlenkonstanten fuer im Plan oft genutzte BigDecimal Werte"
+    },
+    {
+      "@_name": "ZAHL2",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(2)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL5",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(5)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL7",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(7)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL12",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(12)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL100",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(100)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL360",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(360)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL500",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(500)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL700",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(700)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL1000",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(1000)",
+      "@_tsType": "Decimal"
+    },
+    {
+      "@_name": "ZAHL10000",
+      "@_type": "BigDecimal",
+      "@_value": "Decimal(10000)",
+      "@_tsType": "Decimal"
+    }
+  ],
+  "main": [
+    {
+      "kind": "EXECUTE",
+      "method": "MPARA"
+    },
+    {
+      "kind": "EXECUTE",
+      "method": "MRE4JL"
+    },
+    {
+      "kind": "EVAL",
+      "exec": "VBEZBSO = Decimal(0)"
+    },
+    {
+      "kind": "EXECUTE",
+      "method": "MRE4"
+    },
+    {
+      "kind": "EXECUTE",
+      "method": "MRE4ABZ"
+    },
+    {
+      "kind": "EXECUTE",
+      "method": "MBERECH"
+    },
+    {
+      "kind": "EXECUTE",
+      "method": "MSONST"
+    }
+  ],
+  "methods": [
+    {
+      "name": "MPARA",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "BBGRVALV = Decimal(101400)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "AVSATZAN = Decimal(0.013)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "RVSATZAN = Decimal(0.093)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "BBGKVPV = Decimal(69750)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "KVSATZAN = (KVZ.div(ZAHL2).div(ZAHL100)).add(Decimal(0.07))"
+        },
+        {
+          "kind": "IF",
+          "expr": "PVS === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "PVSATZAN = Decimal(0.023)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "PVSATZAN = Decimal(0.018)"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "PVZ === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "PVSATZAN = PVSATZAN.add(Decimal(0.006))"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "PVSATZAN = PVSATZAN.sub(PVA.mul(Decimal(0.0025)))"
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "W1STKL5 = Decimal(14071)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "W2STKL5 = Decimal(34939)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "W3STKL5 = Decimal(222260)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "GFB = Decimal(12348)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "SOLZFREI = Decimal(20350)"
+        }
+      ]
+    },
+    {
+      "name": "MRE4JL",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "LZZ === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4J = RE4.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "ZVBEZJ = VBEZ.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "JLFREIB = LZZFREIB.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "JLHINZU = LZZHINZU.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "LZZ === 2",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ZRE4J = (RE4.mul(ZAHL12)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "ZVBEZJ = (VBEZ.mul(ZAHL12)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "JLFREIB = (LZZFREIB.mul(ZAHL12)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "JLHINZU = (LZZHINZU.mul(ZAHL12)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "LZZ === 3",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ZRE4J = (RE4.mul(ZAHL360)).div(ZAHL700).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "ZVBEZJ = (VBEZ.mul(ZAHL360)).div(ZAHL700).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "JLFREIB = (LZZFREIB.mul(ZAHL360)).div(ZAHL700).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "JLHINZU = (LZZHINZU.mul(ZAHL360)).div(ZAHL700).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ZRE4J = (RE4.mul(ZAHL360)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "ZVBEZJ = (VBEZ.mul(ZAHL360)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "JLFREIB = (LZZFREIB.mul(ZAHL360)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "JLHINZU = (LZZHINZU.mul(ZAHL360)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "af === 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "f = 1"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "name": "MRE4",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ZVBEZJ.cmp(Decimal(0)) === 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "FVBZ = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVB = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVBZSO = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVBSO = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "VJAHR < 2006",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "J = 1"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "VJAHR < 2058",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "J = VJAHR - 2004"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "J = 54"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "IF",
+              "expr": "LZZ === 1",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "VBEZB = (VBEZM.mul(Decimal(ZMVB))).add(VBEZS)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "HFVB = TAB2[J].div(ZAHL12).mul(Decimal(ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBZ = TAB3[J].div(ZAHL12).mul(Decimal(ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "EVAL",
+                  "exec": "VBEZB = ((VBEZM.mul(ZAHL12)).add(VBEZS)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "HFVB = TAB2[J]"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBZ = TAB3[J]"
+                }
+              ]
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVB = ((VBEZB.mul(TAB1[J]))).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_UP)"
+            },
+            {
+              "kind": "IF",
+              "expr": "FVB.cmp(HFVB) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVB = HFVB"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "IF",
+              "expr": "FVB.cmp(ZVBEZJ) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVB = ZVBEZJ"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVBSO = (FVB.add((VBEZBSO.mul(TAB1[J])).div(ZAHL100))).toDecimalPlaces(2, Decimal.ROUND_UP)"
+            },
+            {
+              "kind": "IF",
+              "expr": "FVBSO.cmp(TAB2[J]) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBSO = TAB2[J]"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "EVAL",
+              "exec": "HFVBZSO = (((VBEZB.add(VBEZBSO)).div(ZAHL100)).sub(FVBSO)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVBZSO = (FVBZ.add((VBEZBSO).div(ZAHL100))).toDecimalPlaces(0, Decimal.ROUND_UP)"
+            },
+            {
+              "kind": "IF",
+              "expr": "FVBZSO.cmp(HFVBZSO) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBZSO = HFVBZSO.toDecimalPlaces(0, Decimal.ROUND_UP)"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "IF",
+              "expr": "FVBZSO.cmp(TAB3[J]) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBZSO = TAB3[J]"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "EVAL",
+              "exec": "HFVBZ = ((VBEZB.div(ZAHL100)).sub(FVB)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "IF",
+              "expr": "FVBZ.cmp(HFVBZ) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "FVBZ = HFVBZ.toDecimalPlaces(0, Decimal.ROUND_UP)"
+                }
+              ],
+              "else": []
+            }
+          ]
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MRE4ALTE"
+        }
+      ]
+    },
+    {
+      "name": "MRE4ALTE",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ALTER1 === 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ALTE = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "AJAHR < 2006",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "K = 1"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "AJAHR < 2058",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "K = AJAHR - 2004"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "K = 54"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "EVAL",
+              "exec": "BMG = ZRE4J.sub(ZVBEZJ)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "ALTE = (BMG.mul(TAB4[K])).toDecimalPlaces(0, Decimal.ROUND_UP)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "HBALTE = TAB5[K]"
+            },
+            {
+              "kind": "IF",
+              "expr": "ALTE.cmp(HBALTE) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ALTE = HBALTE"
+                }
+              ],
+              "else": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MRE4ABZ",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "ZRE4 = (ZRE4J.sub(FVB).sub(ALTE).sub(JLFREIB).add(JLHINZU)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZRE4.cmp(Decimal(0)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4 = Decimal(0)"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZRE4VP = ZRE4J"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZVBEZ = ZVBEZJ.sub(FVB).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZVBEZ.cmp(Decimal(0)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZVBEZ = Decimal(0)"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "name": "MBERECH",
+      "statements": [
+        {
+          "kind": "EXECUTE",
+          "method": "MZTABFB"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VFRB = ((ANP.add(FVB.add(FVBZ))).mul(ZAHL100)).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MLSTJAHR"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "WVFRB = ((ZVE.sub(GFB)).mul(ZAHL100)).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "WVFRB.cmp(Decimal(0)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "WVFRB = Decimal(0)"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "EVAL",
+          "exec": "LSTJAHR = (ST.mul(Decimal(f))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "UPLSTLZZ"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZKF.cmp(Decimal(0)) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZTABFB = ZTABFB.add(KFB)"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "MRE4ABZ"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "MLSTJAHR"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "JBMG = (ST.mul(Decimal(f))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "JBMG = LSTJAHR"
+            }
+          ]
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MSOLZ"
+        }
+      ]
+    },
+    {
+      "name": "MZTABFB",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "ANP = Decimal(0)"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZVBEZ.cmp(Decimal(0)) >= 0 && ZVBEZ.cmp(FVBZ) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "FVBZ = ZVBEZ.trunc()"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "IF",
+          "expr": "STKL < 6",
+          "then": [
+            {
+              "kind": "IF",
+              "expr": "ZVBEZ.cmp(Decimal(0)) > 0",
+              "then": [
+                {
+                  "kind": "IF",
+                  "expr": "(ZVBEZ.sub(FVBZ)).cmp(Decimal(102)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANP = (ZVBEZ.sub(FVBZ)).toDecimalPlaces(0, Decimal.ROUND_UP)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANP = Decimal(102)"
+                    }
+                  ]
+                }
+              ],
+              "else": []
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "FVBZ = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "FVBZSO = Decimal(0)"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "STKL < 6",
+          "then": [
+            {
+              "kind": "IF",
+              "expr": "ZRE4.cmp(ZVBEZ) > 0",
+              "then": [
+                {
+                  "kind": "IF",
+                  "expr": "ZRE4.sub(ZVBEZ).cmp(Decimal(1230)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANP = ANP.add(ZRE4).sub(ZVBEZ).toDecimalPlaces(0, Decimal.ROUND_UP)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANP = ANP.add(Decimal(1230))"
+                    }
+                  ]
+                }
+              ],
+              "else": []
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "EVAL",
+          "exec": "KZTAB = 1"
+        },
+        {
+          "kind": "IF",
+          "expr": "STKL === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "SAP = Decimal(36)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "KFB = (ZKF.mul(Decimal(9756))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "STKL === 2",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "EFA = Decimal(4260)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "SAP = Decimal(36)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "KFB = (ZKF.mul(Decimal(9756))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "STKL === 3",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "KZTAB = 2"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "SAP = Decimal(36)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "KFB = (ZKF.mul(Decimal(9756))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "IF",
+                      "expr": "STKL === 4",
+                      "then": [
+                        {
+                          "kind": "EVAL",
+                          "exec": "SAP = Decimal(36)"
+                        },
+                        {
+                          "kind": "EVAL",
+                          "exec": "KFB = (ZKF.mul(Decimal(4878))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "kind": "IF",
+                          "expr": "STKL === 5",
+                          "then": [
+                            {
+                              "kind": "EVAL",
+                              "exec": "SAP = Decimal(36)"
+                            },
+                            {
+                              "kind": "EVAL",
+                              "exec": "KFB = Decimal(0)"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "kind": "EVAL",
+                              "exec": "KFB = Decimal(0)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZTABFB = (EFA.add(ANP).add(SAP).add(FVBZ)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        }
+      ]
+    },
+    {
+      "name": "MLSTJAHR",
+      "statements": [
+        {
+          "kind": "EXECUTE",
+          "method": "UPEVP"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZVE = ZRE4.sub(ZTABFB).sub(VSP)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "UPMLST"
+        }
+      ]
+    },
+    {
+      "name": "UPLSTLZZ",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "JW = LSTJAHR.mul(ZAHL100)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "UPANTEIL"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "LSTLZZ = ANTEIL1"
+        }
+      ]
+    },
+    {
+      "name": "UPMLST",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ZVE.cmp(ZAHL1) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZVE = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "X = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "X = (ZVE.div(Decimal(KZTAB))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "STKL < 5",
+          "then": [
+            {
+              "kind": "EXECUTE",
+              "method": "UPTAB26"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EXECUTE",
+              "method": "MST5_6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPEVP",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "KRV === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "VSPR = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "ZRE4VP.cmp(BBGRVALV) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ZRE4VPR = BBGRVALV"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ZRE4VPR = ZRE4VP"
+                }
+              ]
+            },
+            {
+              "kind": "EVAL",
+              "exec": "VSPR = (ZRE4VPR.mul(RVSATZAN)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            }
+          ]
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MVSPKVPV"
+        },
+        {
+          "kind": "IF",
+          "expr": "ALV === 1",
+          "then": [],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "STKL === 6",
+              "then": [],
+              "else": [
+                {
+                  "kind": "EXECUTE",
+                  "method": "MVSPHB"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MVSPKVPV",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ZRE4VP.cmp(BBGKVPV) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4VPR = BBGKVPV"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4VPR = ZRE4VP"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "PKV > 0",
+          "then": [
+            {
+              "kind": "IF",
+              "expr": "STKL === 6",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "VSPKVPV = Decimal(0)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "EVAL",
+                  "exec": "PKPVAGZJ = PKPVAGZ.mul(ZAHL12).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "VSPKVPV = PKPV.mul(ZAHL12).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "VSPKVPV = VSPKVPV.sub(PKPVAGZJ)"
+                },
+                {
+                  "kind": "IF",
+                  "expr": "VSPKVPV.cmp(Decimal(0)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "VSPKVPV = Decimal(0)"
+                    }
+                  ],
+                  "else": []
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "VSPKVPV = ZRE4VPR.mul(KVSATZAN.add(PVSATZAN)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VSP = VSPKVPV.add(VSPR).toDecimalPlaces(0, Decimal.ROUND_UP)"
+        }
+      ]
+    },
+    {
+      "name": "MVSPHB",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ZRE4VP.cmp(BBGRVALV) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4VPR = BBGRVALV"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4VPR = ZRE4VP"
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VSPALV = AVSATZAN.mul(ZRE4VPR).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VSPHB = VSPALV.add(VSPKVPV).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "VSPHB.cmp(Decimal(1900)) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "VSPHB = Decimal(1900)"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VSPN = VSPR.add(VSPHB).toDecimalPlaces(0, Decimal.ROUND_UP)"
+        },
+        {
+          "kind": "IF",
+          "expr": "VSPN.cmp(VSP) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "VSP = VSPN"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "name": "MST5_6",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "ZZX = X"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZZX.cmp(W2STKL5) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZX = W2STKL5"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "UP5_6"
+            },
+            {
+              "kind": "IF",
+              "expr": "ZZX.cmp(W3STKL5) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ST = (ST.add((W3STKL5.sub(W2STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "ST = (ST.add((ZZX.sub(W3STKL5)).mul(Decimal(0.45)))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ST = (ST.add((ZZX.sub(W2STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "ZX = ZZX"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "UP5_6"
+            },
+            {
+              "kind": "IF",
+              "expr": "ZZX.cmp(W1STKL5) > 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "VERGL = ST"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "ZX = W1STKL5"
+                },
+                {
+                  "kind": "EXECUTE",
+                  "method": "UP5_6"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "HOCH = (ST.add((ZZX.sub(W1STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "IF",
+                  "expr": "HOCH.cmp(VERGL) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ST = HOCH"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ST = VERGL"
+                    }
+                  ]
+                }
+              ],
+              "else": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UP5_6",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "X = (ZX.mul(Decimal(1.25))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "UPTAB26"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ST1 = ST"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "X = (ZX.mul(Decimal(0.75))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "UPTAB26"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ST2 = ST"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "DIFF = (ST1.sub(ST2)).mul(ZAHL2)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "MIST = (ZX.mul(Decimal(0.14))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "MIST.cmp(DIFF) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ST = MIST"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "ST = DIFF"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MSOLZ",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "SOLZFREI = (SOLZFREI.mul(Decimal(KZTAB)))"
+        },
+        {
+          "kind": "IF",
+          "expr": "JBMG.cmp(SOLZFREI) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZJ = (JBMG.mul(Decimal(5.5))).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "SOLZMIN = (JBMG.sub(SOLZFREI)).mul(Decimal(11.9)).div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "IF",
+              "expr": "SOLZMIN.cmp(SOLZJ) < 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "SOLZJ = SOLZMIN"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "EVAL",
+              "exec": "JW = SOLZJ.mul(ZAHL100).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "UPANTEIL"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "SOLZLZZ = ANTEIL1"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZLZZ = Decimal(0)"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "R > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "JW = JBMG.mul(ZAHL100)"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "UPANTEIL"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "BK = ANTEIL1"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "BK = Decimal(0)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPANTEIL",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "LZZ === 1",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ANTEIL1 = JW"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "LZZ === 2",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "ANTEIL1 = JW.div(ZAHL12).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "LZZ === 3",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANTEIL1 = (JW.mul(ZAHL7)).div(ZAHL360).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "ANTEIL1 = JW.div(ZAHL360).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MSONST",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "LZZ = 1"
+        },
+        {
+          "kind": "IF",
+          "expr": "ZMVB === 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ZMVB = 12"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "IF",
+          "expr": "SONSTB.cmp(Decimal(0)) === 0 && MBV.cmp(Decimal(0)) === 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "LSTSO = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "STS = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "SOLZS = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "BKS = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EXECUTE",
+              "method": "MOSONST"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "ZRE4J = ((JRE4.add(SONSTB)).div(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "ZVBEZJ = ((JVBEZ.add(VBS)).div(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "VBEZBSO = STERBE"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "MRE4SONST"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "MLSTJAHR"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "WVFRBM = (ZVE.sub(GFB)).mul(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+            },
+            {
+              "kind": "IF",
+              "expr": "WVFRBM.cmp(Decimal(0)) < 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "WVFRBM = Decimal(0)"
+                }
+              ],
+              "else": []
+            },
+            {
+              "kind": "EVAL",
+              "exec": "LSTSO = ST.mul(ZAHL100)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "STS = LSTSO.sub(LSTOSO).mul(Decimal(f)).div(ZAHL100).toDecimalPlaces(0, Decimal.ROUND_DOWN).mul(ZAHL100)"
+            },
+            {
+              "kind": "EXECUTE",
+              "method": "STSMIN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "STSMIN",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "STS.cmp(Decimal(0)) < 0",
+          "then": [
+            {
+              "kind": "IF",
+              "expr": "MBV.cmp(Decimal(0)) === 0",
+              "then": [],
+              "else": [
+                {
+                  "kind": "EVAL",
+                  "exec": "LSTLZZ = LSTLZZ.add(STS)"
+                },
+                {
+                  "kind": "IF",
+                  "expr": "LSTLZZ.cmp(Decimal(0)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "LSTLZZ = Decimal(0)"
+                    }
+                  ],
+                  "else": []
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "SOLZLZZ = SOLZLZZ.add(STS.mul(Decimal(5.5).div(ZAHL100))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "IF",
+                  "expr": "SOLZLZZ.cmp(Decimal(0)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "SOLZLZZ = Decimal(0)"
+                    }
+                  ],
+                  "else": []
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "BK = BK.add(STS)"
+                },
+                {
+                  "kind": "IF",
+                  "expr": "BK.cmp(Decimal(0)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "BK = Decimal(0)"
+                    }
+                  ],
+                  "else": []
+                }
+              ]
+            },
+            {
+              "kind": "EVAL",
+              "exec": "STS = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "SOLZS = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EXECUTE",
+              "method": "MSOLZSTS"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "R > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "BKS = STS"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "BKS = Decimal(0)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MSOLZSTS",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "ZKF.cmp(Decimal(0)) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZSZVE = ZVE.sub(KFB)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZSZVE = ZVE"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "SOLZSZVE.cmp(Decimal(1)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZSZVE = Decimal(0)"
+            },
+            {
+              "kind": "EVAL",
+              "exec": "X = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "X = SOLZSZVE.div(Decimal(KZTAB)).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            }
+          ]
+        },
+        {
+          "kind": "IF",
+          "expr": "STKL < 5",
+          "then": [
+            {
+              "kind": "EXECUTE",
+              "method": "UPTAB26"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EXECUTE",
+              "method": "MST5_6"
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "SOLZSBMG = ST.mul(Decimal(f)).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "SOLZSBMG.cmp(SOLZFREI) > 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZS = STS.mul(Decimal(5.5)).div(ZAHL100).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "EVAL",
+              "exec": "SOLZS = Decimal(0)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MOSONST",
+      "statements": [
+        {
+          "kind": "EVAL",
+          "exec": "ZRE4J = (JRE4.div(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZVBEZJ = (JVBEZ.div(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "JLFREIB = JFREIB.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "JLHINZU = JHINZU.div(ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MRE4"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MRE4ABZ"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZRE4VP = ZRE4VP.sub(JRE4ENT.div(ZAHL100))"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MZTABFB"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VFRBS1 = ((ANP.add(FVB.add(FVBZ))).mul(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MLSTJAHR"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "WVFRBO = ((ZVE.sub(GFB)).mul(ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN)"
+        },
+        {
+          "kind": "IF",
+          "expr": "WVFRBO.cmp(Decimal(0)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "WVFRBO = Decimal(0)"
+            }
+          ],
+          "else": []
+        },
+        {
+          "kind": "EVAL",
+          "exec": "LSTOSO = ST.mul(ZAHL100)"
+        }
+      ]
+    },
+    {
+      "name": "MRE4SONST",
+      "statements": [
+        {
+          "kind": "EXECUTE",
+          "method": "MRE4"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "FVB = FVBSO"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MRE4ABZ"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ZRE4VP = ZRE4VP.add(MBV.div(ZAHL100)).sub(JRE4ENT.div(ZAHL100)).sub(SONSTENT.div(ZAHL100))"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "FVBZ = FVBZSO"
+        },
+        {
+          "kind": "EXECUTE",
+          "method": "MZTABFB"
+        },
+        {
+          "kind": "EVAL",
+          "exec": "VFRBS2 = ((((ANP.add(FVB).add(FVBZ))).mul(ZAHL100))).sub(VFRBS1)"
+        }
+      ]
+    },
+    {
+      "name": "UPTAB26",
+      "statements": [
+        {
+          "kind": "IF",
+          "expr": "X.cmp(GFB.add(ZAHL1)) < 0",
+          "then": [
+            {
+              "kind": "EVAL",
+              "exec": "ST = Decimal(0)"
+            }
+          ],
+          "else": [
+            {
+              "kind": "IF",
+              "expr": "X.cmp(Decimal(17800)) < 0",
+              "then": [
+                {
+                  "kind": "EVAL",
+                  "exec": "Y = (X.sub(GFB)).div(ZAHL10000).toDecimalPlaces(6, Decimal.ROUND_DOWN)"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "RW = Y.mul(Decimal(914.51))"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "RW = RW.add(Decimal(1400))"
+                },
+                {
+                  "kind": "EVAL",
+                  "exec": "ST = (RW.mul(Y)).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "IF",
+                  "expr": "X.cmp(Decimal(69879)) < 0",
+                  "then": [
+                    {
+                      "kind": "EVAL",
+                      "exec": "Y = (X.sub(Decimal(17799))).div(ZAHL10000).toDecimalPlaces(6, Decimal.ROUND_DOWN)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "RW = Y.mul(Decimal(173.1))"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "RW = RW.add(Decimal(2397))"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "RW = RW.mul(Y)"
+                    },
+                    {
+                      "kind": "EVAL",
+                      "exec": "ST = (RW.add(Decimal(1034.87))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "kind": "IF",
+                      "expr": "X.cmp(Decimal(277826)) < 0",
+                      "then": [
+                        {
+                          "kind": "EVAL",
+                          "exec": "ST = ((X.mul(Decimal(0.42))).sub(Decimal(11135.63))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "kind": "EVAL",
+                          "exec": "ST = ((X.mul(Decimal(0.45))).sub(Decimal(19470.38))).toDecimalPlaces(0, Decimal.ROUND_DOWN)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "EVAL",
+          "exec": "ST = ST.mul(Decimal(KZTAB))"
+        }
+      ]
+    }
+  ]
+}
