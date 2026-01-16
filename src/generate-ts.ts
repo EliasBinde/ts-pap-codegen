@@ -8,6 +8,9 @@ import type { PapNormalized } from "./parsexml.ts";
  * - We generate ONE public function: computePAP(inputs) -> outputs grouped by OUTPUTS/@type
  * - Everything lives in one mutable scope object `s`
  */
+
+
+
 export function generateTs(out: PapNormalized): string {
     const inputs = Array.isArray((out as any).inputs) ? (out as any).inputs : [];
     const internals = Array.isArray((out as any).internals) ? (out as any).internals : [];
@@ -72,6 +75,33 @@ export function generateTs(out: PapNormalized): string {
         "throw",
         "function",
     ]);
+
+    function docLines(v: any): string[] {
+        const raw = v?.["@_doc"];
+        if (raw == null) return [];
+        const s = String(raw).trim();
+        if (!s) return [];
+        return s.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+    }
+
+    function emitJsDoc(v: any, indent: string): string {
+        const lines = docLines(v);
+        if (!lines.length) return "";
+        const out: string[] = [];
+        out.push(`${indent}/**`);
+        for (const l of lines) out.push(`${indent} * ${l.replace(/\*\//g, "* /")}`);
+        out.push(`${indent} */`);
+        return out.join("\n") + "\n";
+    }
+
+    const varMetaByName = new Map<string, any>();
+    for (const v of inputs) varMetaByName.set(String(v?.["@_name"] ?? ""), v);
+    for (const v of internals) varMetaByName.set(String(v?.["@_name"] ?? ""), v);
+    for (const v of constants) varMetaByName.set(String(v?.["@_name"] ?? ""), v);
+    for (const b of outputsBlocks) {
+        const outs = Array.isArray(b?.outputs) ? b.outputs : [];
+        for (const v of outs) varMetaByName.set(String(v?.["@_name"] ?? ""), v);
+    }
 
     function isNumLike(s: string): boolean {
         return /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s.trim());
@@ -222,6 +252,8 @@ export function generateTs(out: PapNormalized): string {
     for (const v of inputs) {
         const name = String(v?.["@_name"] ?? "");
         if (!name) continue;
+        const jsdoc = emitJsDoc(v, "  ");
+        if (jsdoc) lines.push(jsdoc.trimEnd());
         lines.push(`  ${name}: ${tsTypeOf(v)};`);
     }
     lines.push(`};`);
@@ -231,7 +263,12 @@ export function generateTs(out: PapNormalized): string {
     for (const [type, names] of outputTypeToNames.entries()) {
         const iface = `PapOutputs_${safeIdent(type)}`;
         lines.push(`export type ${iface} = {`);
-        for (const n of names) lines.push(`  ${n}: Decimal;`);
+        for (const n of names) {
+            const meta = varMetaByName.get(n);
+            const jsdoc = emitJsDoc(meta, "  ");
+            if (jsdoc) lines.push(jsdoc.trimEnd());
+            lines.push(`  ${n}: Decimal;`);
+        }
         lines.push(`};`);
         lines.push(``);
     }
@@ -248,6 +285,8 @@ export function generateTs(out: PapNormalized): string {
     for (const v of internals) {
         const name = String(v?.["@_name"] ?? "");
         if (!name) continue;
+        const jsdoc = emitJsDoc(v, "  ");
+        if (jsdoc) lines.push(jsdoc.trimEnd());
         lines.push(`  ${name}: ${tsTypeOf(v)};`);
     }
     lines.push(`};`);
@@ -257,6 +296,8 @@ export function generateTs(out: PapNormalized): string {
     for (const v of constants) {
         const name = String(v?.["@_name"] ?? "");
         if (!name) continue;
+        const jsdoc = emitJsDoc(v, "  ");
+        if (jsdoc) lines.push(jsdoc.trimEnd());
         lines.push(`  ${name}: ${tsTypeOf(v)};`);
     }
     lines.push(`};`);
@@ -264,7 +305,12 @@ export function generateTs(out: PapNormalized): string {
 
     lines.push(`type FlatOutputs = {`);
     for (const names of outputTypeToNames.values()) {
-        for (const n of names) lines.push(`  ${n}: Decimal;`);
+        for (const n of names) {
+            const meta = varMetaByName.get(n);
+            const jsdoc = emitJsDoc(meta, "  ");
+            if (jsdoc) lines.push(jsdoc.trimEnd());
+            lines.push(`  ${n}: Decimal;`);
+        }
     }
     lines.push(`};`);
     lines.push(``);

@@ -1,18 +1,18 @@
 // test-cases.ts
-import { computePAP, Decimal } from "./codegen-out/pap"; // <- adjust path
+import {computePAP, Decimal, type PapInputs, type PapOutputs_DBA, type PapOutputs_STANDARD} from "./codegen-out/pap";
+
+
 
 type Case = {
     name: string;
-    inputs: any; // Partial<PapInputs>
+    inputs: Partial<PapInputs>
 };
 
 function cents(nEuro: number) {
-    // euros -> cents (integer)
     return Decimal(Math.round(nEuro * 100));
 }
 
-function show(out: any) {
-    // print cents outputs as numbers for easy eyeballing
+function show(out: { STANDARD: PapOutputs_STANDARD, DBA: PapOutputs_DBA }) {
     const STANDARD = out.STANDARD;
     const DBA = out.DBA;
     return {

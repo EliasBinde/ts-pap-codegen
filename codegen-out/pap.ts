@@ -21,58 +21,199 @@ function at<T>(arr: readonly T[], idx: number): T {
 }
 
 export type PapInputs = {
+  /**
+   * 1, wenn die Anwendung des Faktorverfahrens gewählt wurden (nur in Steuerklasse IV)
+   */
   af: number;
+  /**
+   * Auf die Vollendung des 64. Lebensjahres folgende Kalenderjahr (erforderlich, wenn ALTER1=1)
+   */
   AJAHR: number;
+  /**
+   * 1, wenn das 64. Lebensjahr zu Beginn des Kalenderjahres vollendet wurde, in dem der Lohnzahlungszeitraum endet (§ 24 a EStG), sonst = 0
+   */
   ALTER1: number;
+  /**
+   * Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der Arbeitslosenversicherung pflichtversichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0
+   */
   ALV: number;
+  /**
+   * eingetragener Faktor mit drei Nachkommastellen
+   */
   f: number;
+  /**
+   * Jahresfreibetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)
+   */
   JFREIB: Decimal;
+  /**
+   * Jahreshinzurechnungsbetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)
+   */
   JHINZU: Decimal;
+  /**
+   * Voraussichtlicher Jahresarbeitslohn ohne sonstige Bezüge (d.h. auch ohne die zu besteuernden Vorteile bei Vermögensbeteiligungen, § 19a Absatz 4 EStG) in Cent. Anmerkung: Die Eingabe dieses Feldes (ggf. 0) ist erforderlich bei Eingaben zu sonstigen Bezügen (Feld SONSTB). Sind in einem vorangegangenen Abrechnungszeitraum bereits sonstige Bezüge gezahlt worden, so sind sie dem voraussichtlichen Jahresarbeitslohn hinzuzurechnen. Gleiches gilt für zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG).
+   */
   JRE4: Decimal;
+  /**
+   * In JRE4 enthaltene Entschädigungen nach § 24 Nummer 1 EStG und zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG) in Cent
+   */
   JRE4ENT: Decimal;
+  /**
+   * In JRE4 enthaltene Versorgungsbezüge in Cent (ggf. 0)
+   */
   JVBEZ: Decimal;
+  /**
+   * Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der gesetzlichen Rentenversicherung oder einer berufsständischen Versorgungseinrichtung pflichtversichert oder bei Befreiung von der Versicherungspflicht freiwillig versichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0
+   */
   KRV: number;
+  /**
+   * Kassenindividueller Zusatzbeitragssatz bei einem gesetzlich krankenversicherten Arbeitnehmer in Prozent (bspw. 2,50 für 2,50 %) mit 2 Dezimalstellen. Es ist der volle Zusatzbeitragssatz anzugeben. Die Aufteilung in Arbeitnehmer- und Arbeitgeber- anteil erfolgt im Programmablauf.
+   */
   KVZ: Decimal;
+  /**
+   * Lohnzahlungszeitraum: 1 = Jahr 2 = Monat 3 = Woche 4 = Tag
+   */
   LZZ: number;
+  /**
+   * Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Freibetrag für den Lohnzahlungszeitraum in Cent
+   */
   LZZFREIB: Decimal;
+  /**
+   * Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Hinzurechnungsbetrag für den Lohnzahlungszeitraum in Cent
+   */
   LZZHINZU: Decimal;
+  /**
+   * Nicht zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) in Cent
+   */
   MBV: Decimal;
+  /**
+   * Dem Arbeitgeber mitgeteilte Beiträge des Arbeitnehmers für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben
+   */
   PKPV: Decimal;
+  /**
+   * Arbeitgeberzuschuss für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben
+   */
   PKPVAGZ: Decimal;
+  /**
+   * Krankenversicherung: 0 = gesetzlich krankenversicherte Arbeitnehmer 1 = ausschließlich privat krankenversicherte Arbeitnehmer
+   */
   PKV: number;
+  /**
+   * Zahl der beim Arbeitnehmer zu berücksichtigenden Beitragsabschläge in der sozialen Pflegeversicherung bei mehr als einem Kind 0 = kein Abschlag 1 = Beitragsabschlag für das 2. Kind 2 = Beitragsabschläge für das 2. und 3. Kind 3 = Beitragsabschläge für 2. bis 4. Kinder 4 = Beitragsabschläge für 2. bis 5. oder mehr Kinder
+   */
   PVA: Decimal;
+  /**
+   * 1, wenn bei der sozialen Pflegeversicherung die Besonderheiten in Sachsen zu berücksichtigen sind bzw. zu berücksichtigen wären
+   */
   PVS: number;
+  /**
+   * 1, wenn er der Arbeitnehmer den Zuschlag zur sozialen Pflegeversicherung zu zahlen hat
+   */
   PVZ: number;
+  /**
+   * Religionsgemeinschaft des Arbeitnehmers lt. elektronischer Lohnsteuerabzugsmerkmale oder der Bescheinigung für den Lohnsteuerabzug 2026 (bei keiner Religionszugehörigkeit = 0)
+   */
   R: number;
+  /**
+   * Steuerpflichtiger Arbeitslohn für den Lohnzahlungszeitraum vor Berücksichtigung des Versorgungsfreibetrags und des Zuschlags zum Versorgungsfreibetrag, des Altersentlastungsbetrags und des als elektronisches Lohnsteuerabzugsmerkmal festgestellten oder in der Bescheinigung für den Lohnsteuerabzug 2026 für den Lohnzahlungszeitraum eingetragenen Freibetrags bzw. Hinzurechnungsbetrags in Cent
+   */
   RE4: Decimal;
+  /**
+   * Sonstige Bezüge einschließlich zu besteuernde Vorteile bei Vermögensbeteiligungen und Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen, in Cent (ggf. 0)
+   */
   SONSTB: Decimal;
+  /**
+   * In SONSTB enthaltene Entschädigungen nach § 24 Nummer 1 EStG sowie zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG), in Cent
+   */
   SONSTENT: Decimal;
+  /**
+   * Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen (in SONSTB enthalten), in Cent
+   */
   STERBE: Decimal;
+  /**
+   * Steuerklasse: 1 = I 2 = II 3 = III 4 = IV 5 = V 6 = VI
+   */
   STKL: number;
+  /**
+   * In RE4 enthaltene Versorgungsbezüge in Cent (ggf. 0) ggf. unter Berücksichtigung einer geänderten Bemessungsgrundlage nach § 19 Absatz 2 Satz 10 und 11 EStG
+   */
   VBEZ: Decimal;
+  /**
+   * Versorgungsbezug im Januar 2005 bzw. für den ersten vollen Monat, wenn der Versorgungsbezug erstmalig nach Januar 2005 gewährt wurde, in Cent
+   */
   VBEZM: Decimal;
+  /**
+   * Voraussichtliche Sonderzahlungen von Versorgungsbezügen im Kalenderjahr des Versorgungsbeginns bei Versorgungsempfängern ohne Sterbegeld, Kapitalauszahlungen/Abfindungen in Cent
+   */
   VBEZS: Decimal;
+  /**
+   * In SONSTB enthaltene Versorgungsbezüge einschließlich Sterbegeld in Cent (ggf. 0)
+   */
   VBS: Decimal;
+  /**
+   * Jahr, in dem der Versorgungsbezug erstmalig gewährt wurde; werden mehrere Versorgungsbezüge gezahlt, wird aus Vereinfachungsgründen für die Berechnung das Jahr des ältesten erstmaligen Bezugs herangezogen; auf die Möglichkeit der getrennten Abrechnung verschiedenartiger Bezüge (§ 39e Absatz 5a EStG) wird im Übrigen verwiesen
+   */
   VJAHR: number;
+  /**
+   * Zahl der Freibeträge für Kinder (eine Dezimalstelle, nur bei Steuerklassen I, II, III und IV)
+   */
   ZKF: Decimal;
+  /**
+   * Zahl der Monate, für die Versorgungsbezüge gezahlt werden [nur erforderlich bei Jahresberechnung (LZZ = 1)]
+   */
   ZMVB: number;
 };
 
 export type PapOutputs_STANDARD = {
+  /**
+   * Bemessungsgrundlage für die Kirchenlohnsteuer in Cent
+   */
   BK: Decimal;
+  /**
+   * Bemessungsgrundlage der sonstigen Bezüge für die Kirchenlohnsteuer in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern BK (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   BKS: Decimal;
+  /**
+   * Für den Lohnzahlungszeitraum einzubehaltende Lohnsteuer in Cent
+   */
   LSTLZZ: Decimal;
+  /**
+   * Für den Lohnzahlungszeitraum einzubehaltender Solidaritätszuschlag in Cent
+   */
   SOLZLZZ: Decimal;
+  /**
+   * Solidaritätszuschlag für sonstige Bezüge in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern SOLZLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   SOLZS: Decimal;
+  /**
+   * Lohnsteuer für sonstige Bezüge in Cent Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern LSTLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   STS: Decimal;
 };
 
 export type PapOutputs_DBA = {
+  /**
+   * Verbrauchter Freibetrag bei Berechnung des laufenden Arbeitslohns, in Cent
+   */
   VFRB: Decimal;
+  /**
+   * Verbrauchter Freibetrag bei Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
+   */
   VFRBS1: Decimal;
+  /**
+   * Verbrauchter Freibetrag bei Berechnung der sonstigen Bezüge, in Cent
+   */
   VFRBS2: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des laufenden Arbeitslohns, in Cent
+   */
   WVFRB: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
+   */
   WVFRBO: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung der sonstigen Bezüge, in Cent
+   */
   WVFRBM: Decimal;
 };
 
@@ -82,83 +223,305 @@ export type PapOutputs = {
 };
 
 type Internals = {
+  /**
+   * Altersentlastungsbetrag in Euro, Cent (2 Dezimalstellen)
+   */
   ALTE: Decimal;
+  /**
+   * Arbeitnehmer-Pauschbetrag/Werbungskosten-Pauschbetrag in Euro
+   */
   ANP: Decimal;
+  /**
+   * Auf den Lohnzahlungszeitraum entfallender Anteil von Jahreswerten auf ganze Cent abgerundet
+   */
   ANTEIL1: Decimal;
+  /**
+   * Beitragssatz des Arbeitnehmers zur Arbeitslosenversicherung (4 Dezimalstellen)
+   */
   AVSATZAN: Decimal;
+  /**
+   * Beitragsbemessungsgrenze in der gesetzlichen Krankenversicherung und der sozialen Pflegeversicherung in Euro
+   */
   BBGKVPV: Decimal;
+  /**
+   * Allgemeine Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung und Arbeitslosenversicherung in Euro
+   */
   BBGRVALV: Decimal;
+  /**
+   * Bemessungsgrundlage für Altersentlastungsbetrag in Euro, Cent (2 Dezimalstellen)
+   */
   BMG: Decimal;
+  /**
+   * Differenz zwischen ST1 und ST2 in Euro
+   */
   DIFF: Decimal;
+  /**
+   * Entlastungsbetrag für Alleinerziehende in Euro
+   */
   EFA: Decimal;
+  /**
+   * Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)
+   */
   FVB: Decimal;
+  /**
+   * Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen) für die Berechnung der Lohnsteuer beim sonstigen Bezug
+   */
   FVBSO: Decimal;
+  /**
+   * Zuschlag zum Versorgungsfreibetrag in Euro
+   */
   FVBZ: Decimal;
+  /**
+   * Zuschlag zum Versorgungsfreibetrag in Euro für die Berechnung der Lohnsteuer beim sonstigen Bezug
+   */
   FVBZSO: Decimal;
+  /**
+   * Grundfreibetrag in Euro
+   */
   GFB: Decimal;
+  /**
+   * Maximaler Altersentlastungsbetrag in Euro
+   */
   HBALTE: Decimal;
+  /**
+   * Maßgeblicher maximaler Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)
+   */
   HFVB: Decimal;
+  /**
+   * Maßgeblicher maximaler Zuschlag zum Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen)
+   */
   HFVBZ: Decimal;
+  /**
+   * Maßgeblicher maximaler Zuschlag zum Versorgungsfreibetrag in Euro, Cent (2 Dezimalstellen) für die Berechnung der Lohnsteuer für den sonstigen Bezug
+   */
   HFVBZSO: Decimal;
+  /**
+   * Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro
+   */
   HOCH: Decimal;
+  /**
+   * Nummer der Tabellenwerte für Versorgungsparameter
+   */
   J: number;
+  /**
+   * Jahressteuer nach § 51a EStG, aus der Solidaritätszuschlag und Bemessungsgrundlage für die Kirchenlohnsteuer ermittelt werden in Euro
+   */
   JBMG: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechneter LZZFREIB in Euro, Cent (2 Dezimalstellen)
+   */
   JLFREIB: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnete LZZHINZU in Euro, Cent (2 Dezimalstellen)
+   */
   JLHINZU: Decimal;
+  /**
+   * Jahreswert, dessen Anteil für einen Lohnzahlungszeitraum in UPANTEIL errechnet werden soll in Cent
+   */
   JW: Decimal;
+  /**
+   * Nummer der Tabellenwerte für Parameter bei Altersentlastungsbetrag
+   */
   K: number;
+  /**
+   * Summe der Freibeträge für Kinder in Euro
+   */
   KFB: Decimal;
+  /**
+   * Beitragssatz des Arbeitnehmers zur Krankenversicherung (5 Dezimalstellen)
+   */
   KVSATZAN: Decimal;
+  /**
+   * Kennzahl für die Einkommensteuer-Tabellenart: 1 = Grundtarif 2 = Splittingverfahren
+   */
   KZTAB: number;
+  /**
+   * Jahreslohnsteuer in Euro
+   */
   LSTJAHR: Decimal;
+  /**
+   * Zwischenfelder der Jahreslohnsteuer in Cent
+   */
   LSTOSO: Decimal;
   LSTSO: Decimal;
+  /**
+   * Mindeststeuer für die Steuerklassen V und VI in Euro
+   */
   MIST: Decimal;
+  /**
+   * Auf einen Jahreswert hochgerechneter Arbeitgeberzuschuss für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Euro, Cent (2 Dezimalstellen)
+   */
   PKPVAGZJ: Decimal;
+  /**
+   * Beitragssatz des Arbeitnehmers zur Pflegeversicherung (6 Dezimalstellen)
+   */
   PVSATZAN: Decimal;
+  /**
+   * Beitragssatz des Arbeitnehmers in der allgemeinen gesetzlichen Rentenversicherung (4 Dezimalstellen)
+   */
   RVSATZAN: Decimal;
+  /**
+   * Rechenwert in Gleitkommadarstellung
+   */
   RW: Decimal;
+  /**
+   * Sonderausgaben-Pauschbetrag in Euro
+   */
   SAP: Decimal;
+  /**
+   * Freigrenze für den Solidaritätszuschlag in Euro
+   */
   SOLZFREI: Decimal;
+  /**
+   * Solidaritätszuschlag auf die Jahreslohnsteuer in Euro, Cent (2 Dezimalstellen)
+   */
   SOLZJ: Decimal;
+  /**
+   * Zwischenwert für den Solidaritätszuschlag auf die Jahreslohnsteuer in Euro, Cent (2 Dezimalstellen)
+   */
   SOLZMIN: Decimal;
+  /**
+   * Bemessungsgrundlage des Solidaritätszuschlags zur Prüfung der Freigrenze beim Solidaritätszuschlag für sonstige Bezüge in Euro
+   */
   SOLZSBMG: Decimal;
+  /**
+   * Zu versteuerndes Einkommen für die Ermittlung der Bemessungsgrundlage des Solidaritätszuschlags zur Prüfung der Freigrenze beim Solidaritätszuschlag für sonstige Bezüge in Euro, Cent (2 Dezimalstellen)
+   */
   SOLZSZVE: Decimal;
+  /**
+   * Tarifliche Einkommensteuer in Euro
+   */
   ST: Decimal;
+  /**
+   * Tarifliche Einkommensteuer auf das 1,25-fache ZX in Euro
+   */
   ST1: Decimal;
+  /**
+   * Tarifliche Einkommensteuer auf das 0,75-fache ZX in Euro
+   */
   ST2: Decimal;
+  /**
+   * Bemessungsgrundlage für den Versorgungsfreibetrag in Cent
+   */
   VBEZB: Decimal;
+  /**
+   * Bemessungsgrundlage für den Versorgungsfreibetrag in Cent für den sonstigen Bezug
+   */
   VBEZBSO: Decimal;
+  /**
+   * Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro
+   */
   VERGL: Decimal;
+  /**
+   * Auf den Höchstbetrag begrenzte Beiträge zur Arbeitslosenversicherung einschließlich Kranken- und Pflegeversicherung in Euro, Cent (2 Dezimalstellen)
+   */
   VSPHB: Decimal;
+  /**
+   * Vorsorgepauschale mit Teilbeträgen für die Rentenversicherung sowie die gesetzliche Kranken- und soziale Pflegeversicherung nach fiktiven Beträgen oder ggf. für die private Basiskrankenversicherung und private Pflege-Pflichtversicherung in Euro, Cent (2 Dezimalstellen)
+   */
   VSP: Decimal;
+  /**
+   * Vorsorgepauschale mit Teilbeträgen für die Rentenversicherung sowie auf den Höchstbetrag begrenzten Teilbeträgen für die Arbeitslosen-, Kranken- und Pflegeversicherung in Euro, Cent (2 Dezimalstellen)
+   */
   VSPN: Decimal;
+  /**
+   * Teilbetrag für die Arbeitslosenversicherung bei der Berechnung der Vorsorgepauschale in Euro, Cent (2 Dezimalstellen)
+   */
   VSPALV: Decimal;
+  /**
+   * Vorsorgepauschale mit Teilbeträgen für die gesetzliche Kranken- und soziale Pflegeversicherung nach fiktiven Beträgen oder ggf. für die private Basiskrankenversicherung und private Pflege-Pflichtversicherung in Euro, Cent (2 Dezimalstellen)
+   */
   VSPKVPV: Decimal;
+  /**
+   * Teilbetrag für die Rentenversicherung bei der Berechnung der Vorsorgepauschale in Euro, Cent (2 Dezimalstellen)
+   */
   VSPR: Decimal;
+  /**
+   * Erster Grenzwert in Steuerklasse V/VI in Euro
+   */
   W1STKL5: Decimal;
+  /**
+   * Zweiter Grenzwert in Steuerklasse V/VI in Euro
+   */
   W2STKL5: Decimal;
+  /**
+   * Dritter Grenzwert in Steuerklasse V/VI in Euro
+   */
   W3STKL5: Decimal;
+  /**
+   * Zu versteuerndes Einkommen gem. § 32a Absatz 1 und 5 EStG in Euro, Cent (2 Dezimalstellen)
+   */
   X: Decimal;
+  /**
+   * Gem. § 32a Absatz 1 EStG (6 Dezimalstellen)
+   */
   Y: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnetes RE4 in Euro, Cent (2 Dezimalstellen) nach Abzug der Freibeträge nach § 39 b Absatz 2 Satz 3 und 4 EStG
+   */
   ZRE4: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnetes RE4 in Euro, Cent (2 Dezimalstellen)
+   */
   ZRE4J: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnetes RE4, ggf. nach Abzug der Entschädigungen i.S.d. § 24 Nummer 1 EStG in Euro, Cent (2 Dezimalstellen)
+   */
   ZRE4VP: Decimal;
+  /**
+   * Zwischenfeld zu ZRE4VP für die Begrenzung auf die jeweilige Beitragsbemessungsgrenze in Euro, Cent (2 Dezimalstellen)
+   */
   ZRE4VPR: Decimal;
+  /**
+   * Feste Tabellenfreibeträge (ohne Vorsorgepauschale) in Euro, Cent (2 Dezimalstellen)
+   */
   ZTABFB: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnetes VBEZ abzüglich FVB in Euro, Cent (2 Dezimalstellen)
+   */
   ZVBEZ: Decimal;
+  /**
+   * Auf einen Jahreslohn hochgerechnetes VBEZ in Euro, Cent (2 Dezimalstellen)
+   */
   ZVBEZJ: Decimal;
+  /**
+   * Zu versteuerndes Einkommen in Euro, Cent (2 Dezimalstellen)
+   */
   ZVE: Decimal;
+  /**
+   * Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro
+   */
   ZX: Decimal;
+  /**
+   * Zwischenfeld zu X für die Berechnung der Steuer nach § 39b Absatz 2 Satz 7 EStG in Euro
+   */
   ZZX: Decimal;
 };
 
 type Constants = {
+  /**
+   * Tabelle für die Prozentsätze des Versorgungsfreibetrags
+   */
   TAB1: Decimal[];
+  /**
+   * Tabelle für die Höchstbeträge des Versorgungsfreibetrags
+   */
   TAB2: Decimal[];
+  /**
+   * Tabelle für die Zuschläge zum Versorgungsfreibetrag
+   */
   TAB3: Decimal[];
+  /**
+   * Tabelle für die Höchstbeträge des Altersentlastungsbetrags
+   */
   TAB4: Decimal[];
+  /**
+   * Tabelle fuer die Hächstbeträge des Altersentlastungsbetrags
+   */
   TAB5: Decimal[];
+  /**
+   * Zahlenkonstanten fuer im Plan oft genutzte BigDecimal Werte
+   */
   ZAHL1: Decimal;
   ZAHL2: Decimal;
   ZAHL5: Decimal;
@@ -173,17 +536,53 @@ type Constants = {
 };
 
 type FlatOutputs = {
+  /**
+   * Bemessungsgrundlage für die Kirchenlohnsteuer in Cent
+   */
   BK: Decimal;
+  /**
+   * Bemessungsgrundlage der sonstigen Bezüge für die Kirchenlohnsteuer in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern BK (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   BKS: Decimal;
+  /**
+   * Für den Lohnzahlungszeitraum einzubehaltende Lohnsteuer in Cent
+   */
   LSTLZZ: Decimal;
+  /**
+   * Für den Lohnzahlungszeitraum einzubehaltender Solidaritätszuschlag in Cent
+   */
   SOLZLZZ: Decimal;
+  /**
+   * Solidaritätszuschlag für sonstige Bezüge in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern SOLZLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   SOLZS: Decimal;
+  /**
+   * Lohnsteuer für sonstige Bezüge in Cent Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern LSTLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
+   */
   STS: Decimal;
+  /**
+   * Verbrauchter Freibetrag bei Berechnung des laufenden Arbeitslohns, in Cent
+   */
   VFRB: Decimal;
+  /**
+   * Verbrauchter Freibetrag bei Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
+   */
   VFRBS1: Decimal;
+  /**
+   * Verbrauchter Freibetrag bei Berechnung der sonstigen Bezüge, in Cent
+   */
   VFRBS2: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des laufenden Arbeitslohns, in Cent
+   */
   WVFRB: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
+   */
   WVFRBO: Decimal;
+  /**
+   * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung der sonstigen Bezüge, in Cent
+   */
   WVFRBM: Decimal;
 };
 
@@ -872,64 +1271,13 @@ export function computePAP(inputs: Partial<PapInputs>): PapOutputs {
     ...(inputs as any),
   } as Scope;
 
-  console.log({
-    RE4: s.RE4.toString(),
-    ZRE4J: s.ZRE4J.toString(),
-    ZRE4: s.ZRE4.toString(),
-    ZTABFB: s.ZTABFB.toString(),
-    VSP: s.VSP.toString(),
-    ZVE: s.ZVE.toString(),
-    X: s.X.toString(),
-    ST: s.ST.toString(),
-    LSTJAHR: s.LSTJAHR.toString(),
-    JW: s.JW.toString(),
-    ANTEIL1: s.ANTEIL1.toString(),
-  });
-
-  console.log({
-    RE4_type: typeof (s as any).RE4,
-    RE4_isDecimal: (s as any).RE4 instanceof DecimalJs,
-    RE4_hasDiv: typeof (s as any).RE4?.div,
-  });
   MPARA(s);
-
-  console.log("rates", {
-    KVZ: s.KVZ.toString(),
-    KVSATZAN: s.KVSATZAN.toString(),
-    PVSATZAN: s.PVSATZAN.toString(),
-  });
-
   MRE4JL(s);
-  console.log("after MRE4JL", { ZRE4J: s.ZRE4J.toString(), ZVBEZJ: s.ZVBEZJ.toString() });
-
   s.VBEZBSO = Decimal(0);
   MRE4(s);
-
   MRE4ABZ(s);
-  console.log("after MRE4ABZ", {
-    ZRE4: s.ZRE4.toString(),
-    ZVBEZ: s.ZVBEZ.toString(),
-    FVB: s.FVB.toString(),
-    ALTE: s.ALTE.toString(),
-  });
-
   MBERECH(s);
-  console.log("after MBERECH", {
-    ZTABFB: s.ZTABFB.toString(),
-    VSP: s.VSP.toString(),
-    ZVE: s.ZVE.toString(),
-    X: s.X.toString(),
-    ST: s.ST.toString(),
-    LSTJAHR: s.LSTJAHR.toString(),
-    LSTLZZ: s.LSTLZZ.toString(),
-  });
-
   MSONST(s);
-  console.log("after MSONST", {
-    STS: s.STS.toString(),
-    SOLZS: s.SOLZS.toString(),
-    BKS: s.BKS.toString(),
-  });
   return {
     STANDARD: {
       BK: s.BK,
