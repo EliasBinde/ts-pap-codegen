@@ -8,10 +8,15 @@ import type { PapNormalized } from "./parsexml.ts";
  * - We generate ONE public function: computePAP(inputs) -> outputs grouped by OUTPUTS/@type
  * - Everything lives in one mutable scope object `s`
  */
+export type GenerateTsOptions = {
+    pretty?: boolean;
+    naming?: Record<string, string>; // PAP_NAME -> prettyName
+};
 
+export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): string {
+    const pretty = !!opts.pretty;
+    const naming = opts.naming ?? {};
 
-
-export function generateTs(out: PapNormalized): string {
     const inputs = Array.isArray((out as any).inputs) ? (out as any).inputs : [];
     const internals = Array.isArray((out as any).internals) ? (out as any).internals : [];
     const constants = Array.isArray((out as any).constants) ? (out as any).constants : [];
@@ -19,9 +24,7 @@ export function generateTs(out: PapNormalized): string {
     const methods = Array.isArray((out as any).methods) ? (out as any).methods : [];
     const main = Array.isArray((out as any).main) ? (out as any).main : [];
 
-    const methodNames = new Set<string>(
-        methods.map((m: any) => String(m?.name ?? "")).filter(Boolean),
-    );
+    const methodNames = new Set<string>(methods.map((m: any) => String(m?.name ?? "")).filter(Boolean));
     const knownVarNames = new Set<string>();
 
     for (const v of inputs) knownVarNames.add(String(v?.["@_name"] ?? ""));
@@ -76,6 +79,27 @@ export function generateTs(out: PapNormalized): string {
         "function",
     ]);
 
+    function isValidIdent(s: string): boolean {
+        return /^[A-Za-z_]\w*$/.test(s);
+    }
+
+    const usedPretty = new Map<string, string>(); // pretty -> original
+
+    function nameOf(original: string): string {
+        if (!pretty) return original;
+        const mapped = naming[original];
+        if (!mapped) return original;
+        if (!isValidIdent(mapped)) {
+            throw new Error(`Invalid pretty name for ${original}: ${mapped}`);
+        }
+        const prev = usedPretty.get(mapped);
+        if (prev && prev !== original) {
+            throw new Error(`Pretty name collision: ${original} and ${prev} -> ${mapped}`);
+        }
+        usedPretty.set(mapped, original);
+        return mapped;
+    }
+
     function docLines(v: any): string[] {
         const raw = v?.["@_doc"];
         if (raw == null) return [];
@@ -118,7 +142,6 @@ export function generateTs(out: PapNormalized): string {
             if (!isNumLike(raw)) return "0";
             return raw;
         }
-
         return String(def).trim();
     }
 
@@ -247,27 +270,27 @@ export function generateTs(out: PapNormalized): string {
     lines.push(`}`);
     lines.push(``);
 
-    // ---- Input type
+    // ---- Input type (pretty names if enabled)
     lines.push(`export type PapInputs = {`);
     for (const v of inputs) {
-        const name = String(v?.["@_name"] ?? "");
-        if (!name) continue;
+        const orig = String(v?.["@_name"] ?? "");
+        if (!orig) continue;
         const jsdoc = emitJsDoc(v, "  ");
         if (jsdoc) lines.push(jsdoc.trimEnd());
-        lines.push(`  ${name}: ${tsTypeOf(v)};`);
+        lines.push(`  ${nameOf(orig)}: ${tsTypeOf(v)};`);
     }
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Outputs type: grouped by XML OUTPUTS block type
+    // ---- Outputs type: grouped by XML OUTPUTS block type (pretty names if enabled)
     for (const [type, names] of outputTypeToNames.entries()) {
         const iface = `PapOutputs_${safeIdent(type)}`;
         lines.push(`export type ${iface} = {`);
-        for (const n of names) {
-            const meta = varMetaByName.get(n);
+        for (const orig of names) {
+            const meta = varMetaByName.get(orig);
             const jsdoc = emitJsDoc(meta, "  ");
             if (jsdoc) lines.push(jsdoc.trimEnd());
-            lines.push(`  ${n}: Decimal;`);
+            lines.push(`  ${nameOf(orig)}: Decimal;`);
         }
         lines.push(`};`);
         lines.push(``);
@@ -280,7 +303,9 @@ export function generateTs(out: PapNormalized): string {
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Internals / constants types (kept internal)
+    // ---- Internals / constants types (kept internal, unchanged names)
+    // NOTE: We intentionally do NOT rename internal state or constants in codegen,
+    //       because expressions are emitted against PAP identifiers.
     lines.push(`type Internals = {`);
     for (const v of internals) {
         const name = String(v?.["@_name"] ?? "");
@@ -315,7 +340,7 @@ export function generateTs(out: PapNormalized): string {
     lines.push(`};`);
     lines.push(``);
 
-    lines.push(`type Scope = PapInputs & Internals & Constants & FlatOutputs;`);
+    lines.push(`type Scope = Internals & Constants & FlatOutputs;`);
     lines.push(``);
 
     // ---- Constants init
@@ -334,8 +359,8 @@ export function generateTs(out: PapNormalized): string {
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Defaults init
-    lines.push(`const DEFAULT_INPUTS: Partial<PapInputs> = {`);
+    // ---- Defaults init (note: defaults use PAP/original names)
+    lines.push(`const DEFAULT_INPUTS: Record<string, any> = {`);
     for (const v of inputs) {
         const name = String(v?.["@_name"] ?? "");
         if (!name) continue;
@@ -369,7 +394,7 @@ export function generateTs(out: PapNormalized): string {
         const name = String(m?.name ?? "").trim();
         if (!name) continue;
         const stmts = Array.isArray(m?.statements) ? m.statements : [];
-        lines.push(`function ${name}(s: Scope): void {`);
+        lines.push(`function ${name}(s: Scope & Record<string, any>): void {`);
         for (const st of stmts) lines.push(emitStmt(st, "  ").trimEnd());
         lines.push(`}`);
         lines.push(``);
@@ -377,20 +402,45 @@ export function generateTs(out: PapNormalized): string {
 
     // ---- Main compute function
     lines.push(`export function computePAP(inputs: Partial<PapInputs>): PapOutputs {`);
-    lines.push(`  // required input checks`);
+    lines.push(`  // required input checks (accept pretty or raw keys)`);
     for (const req of requiredInputs) {
-        lines.push(`  if ((inputs as any).${req} == null && (DEFAULT_INPUTS as any).${req} == null) {`);
-        lines.push(`    throw new Error("Missing required input: ${req}");`);
-        lines.push(`  }`);
+        const prettyReq = nameOf(req);
+        if (pretty && prettyReq !== req) {
+            lines.push(`  if ((inputs as any).${req} == null && (inputs as any).${prettyReq} == null && (DEFAULT_INPUTS as any).${req} == null) {`);
+            lines.push(`    throw new Error("Missing required input: ${prettyReq} (aka ${req})");`);
+            lines.push(`  }`);
+        } else {
+            lines.push(`  if ((inputs as any).${req} == null && (DEFAULT_INPUTS as any).${req} == null) {`);
+            lines.push(`    throw new Error("Missing required input: ${req}");`);
+            lines.push(`  }`);
+        }
     }
     lines.push(``);
-    lines.push(`  const s: Scope = {`);
+
+    // Build scope using PAP names
+    lines.push(`  const s: (Scope & Record<string, any>) = {`);
     lines.push(`    ...(CONST as any),`);
     lines.push(`    ...(DEFAULT_OUTPUTS as any),`);
     lines.push(`    ...(DEFAULT_INTERNALS as any),`);
     lines.push(`    ...(DEFAULT_INPUTS as any),`);
-    lines.push(`    ...(inputs as any),`);
-    lines.push(`  } as Scope;`);
+    lines.push(`  } as any;`);
+    lines.push(``);
+
+    // Apply user inputs: accept both raw PAP keys and pretty keys (pretty wins)
+    lines.push(`  // apply user inputs (raw PAP keys and/or pretty keys if enabled)`);
+    for (const v of inputs) {
+        const orig = String(v?.["@_name"] ?? "");
+        if (!orig) continue;
+        const p = nameOf(orig);
+
+        // raw assignment
+        lines.push(`  if ((inputs as any).${orig} != null) (s as any).${orig} = (inputs as any).${orig};`);
+
+        // pretty assignment wins if present
+        if (pretty && p !== orig) {
+            lines.push(`  if ((inputs as any).${p} != null) (s as any).${orig} = (inputs as any).${p};`);
+        }
+    }
     lines.push(``);
 
     for (const st of main) {
@@ -400,8 +450,8 @@ export function generateTs(out: PapNormalized): string {
     lines.push(`  return {`);
     for (const [type, names] of outputTypeToNames.entries()) {
         lines.push(`    ${safeIdent(type)}: {`);
-        for (const n of names) {
-            lines.push(`      ${n}: s.${n},`);
+        for (const orig of names) {
+            lines.push(`      ${nameOf(orig)}: s.${orig},`);
         }
         lines.push(`    },`);
     }

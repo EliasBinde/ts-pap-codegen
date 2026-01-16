@@ -1,139 +1,153 @@
-// test-cases.ts
-import {computePAP, Decimal, type PapInputs, type PapOutputs_DBA, type PapOutputs_STANDARD} from "./codegen-out/pap";
+// ===== test-cases.pretty.ts =====
+//
+// Uses the *pretty naming* version of the generated PAP module.
+//
+// IMPORTANT:
+// - This assumes you generated pap.ts with opts.pretty=true and your naming map.
+// - The exported types/names will now be pretty (e.g. PapInputs has grossWageCents, payPeriod, taxClass, ...)
 
+import {
+    computePAP,
+    Decimal,
+    type PapInputs,
+    type PapOutputs,
+} from "./output/pap";
 
+// Helpers
+const cents = (eur: number) => Decimal(Math.round(eur * 100));
 
-type Case = {
-    name: string;
-    inputs: Partial<PapInputs>
-};
+const asNumber = (d: any) => Number(d);
 
-function cents(nEuro: number) {
-    return Decimal(Math.round(nEuro * 100));
-}
-
-function show(out: { STANDARD: PapOutputs_STANDARD, DBA: PapOutputs_DBA }) {
-    const STANDARD = out.STANDARD;
-    const DBA = out.DBA;
+function show(out: PapOutputs) {
     return {
         STANDARD: {
-            LSTLZZ: Number(STANDARD.LSTLZZ),
-            SOLZLZZ: Number(STANDARD.SOLZLZZ),
-            BK: Number(STANDARD.BK),
-            STS: Number(STANDARD.STS),
-            SOLZS: Number(STANDARD.SOLZS),
-            BKS: Number(STANDARD.BKS),
+            wageTaxCents: asNumber(out.STANDARD.wageTaxCents),
+            solidaritySurchargeCents: asNumber(out.STANDARD.solidaritySurchargeCents),
+            churchTaxBaseCents: asNumber(out.STANDARD.churchTaxBaseCents),
+
+            oneTimeWageTaxCents: asNumber(out.STANDARD.oneTimeWageTaxCents),
+            oneTimeSolidaritySurchargeCents: asNumber(out.STANDARD.oneTimeSolidaritySurchargeCents),
+            oneTimeChurchTaxBaseCents: asNumber(out.STANDARD.oneTimeChurchTaxBaseCents),
         },
         DBA: {
-            VFRB: Number(DBA.VFRB),
-            WVFRB: Number(DBA.WVFRB),
-            VFRBS1: Number(DBA.VFRBS1),
-            VFRBS2: Number(DBA.VFRBS2),
-            WVFRBO: Number(DBA.WVFRBO),
-            WVFRBM: Number(DBA.WVFRBM),
+            usedAllowanceCurrentCents: asNumber(out.DBA.usedAllowanceCurrentCents),
+            usedAllowanceAnnualCents: asNumber(out.DBA.usedAllowanceAnnualCents),
+            usedAllowanceOneTimeCents: asNumber(out.DBA.usedAllowanceOneTimeCents),
+
+            availableZveOverBasicAllowanceCurrentCents: asNumber(out.DBA.availableZveOverBasicAllowanceCurrentCents),
+            availableZveOverBasicAllowanceAnnualCents: asNumber(out.DBA.availableZveOverBasicAllowanceAnnualCents),
+            availableZveOverBasicAllowanceOneTimeCents: asNumber(out.DBA.availableZveOverBasicAllowanceOneTimeCents),
         },
     };
 }
 
-const BASE = {
-    // required
-    R: 1, // church tax on (any non-zero triggers BK logic)
-    // typical statutory health
-    PKV: 0,
-    KVZ: Decimal(2.5), // 2.50%
-    PVS: 0,
-    PVZ: 0,
-    PVA: Decimal(0),
-    // typical public pension & unemployment insured
-    KRV: 0,
-    ALV: 0,
-    // default class 1
-    STKL: 1,
-    // monthly payroll
-    LZZ: 2,
+type Case = {
+    name: string;
+    inputs: Partial<PapInputs>;
+};
+
+// A sane default setup (monthly, class I, statutory insurance)
+const BASE: Partial<PapInputs> = {
+    payPeriod: 2,        // 2 = month
+    taxClass: 1,         // 1 = I
+    religionCode: 1,     // any non-zero triggers church-tax base calc
+
+    // statutory health path
+    isPrivateHealthInsured: 0,
+    healthAddOnRatePct: Decimal(2.5), // 2.50%
+    isSaxonyCareRules: 0,
+    isChildlessCareSurcharge: 0,
+    careDiscountChildren: Decimal(0),
+
+    // insured in public pension + unemployment
+    noPublicPensionInsurance: 0,
+    noUnemploymentInsurance: 0,
+
+    // common optional defaults
+    childAllowance: Decimal(0),
 };
 
 const cases: Case[] = [
     {
-        name: "A) Baseline monthly, class I, 3500€ gross (RE4)",
+        name: "A) Baseline: monthly, tax class I, 3500€ gross",
         inputs: {
             ...BASE,
-            RE4: cents(3500), // 350000
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "B) Same as A but no church tax (R=0)",
+        name: "B) No church tax: same as A but religionCode=0",
         inputs: {
             ...BASE,
-            R: 0,
-            RE4: cents(3500),
+            religionCode: 0,
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "C) Weekly payroll LZZ=3 with same weekly gross (approx 800€)",
+        name: "C) Weekly payroll: 800€ gross/week (payPeriod=3)",
         inputs: {
             ...BASE,
-            LZZ: 3,
-            RE4: cents(800),
+            payPeriod: 3, // week
+            grossWageCents: cents(800),
         },
     },
     {
-        name: "D) Steuerklasse III (splitting) monthly 3500€",
+        name: "D) Tax class III (splitting): monthly 3500€ gross",
         inputs: {
             ...BASE,
-            STKL: 3,
-            RE4: cents(3500),
+            taxClass: 3,
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "E) Steuerklasse V monthly 3500€ (hits MST5_6 branch)",
+        name: "E) Tax class V: monthly 3500€ gross (MST5_6 branch)",
         inputs: {
             ...BASE,
-            STKL: 5,
-            RE4: cents(3500),
+            taxClass: 5,
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "F) Faktorverfahren in class IV: af=1, f=0.850, 3500€",
+        name: "F) Factor method (class IV): useFactorMethod=1, taxFactor=0.850",
         inputs: {
             ...BASE,
-            STKL: 4,
-            af: 1,
-            f: 0.85,
-            RE4: cents(3500),
+            taxClass: 4,
+            useFactorMethod: 1,
+            taxFactor: 0.85,
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "G) Private health insurance path PKV=1 with PKPV/PKPVAGZ monthly amounts (e.g. 400€/100€)",
+        name: "G) Private health insurance path: PKV with monthly employee/employer amounts",
         inputs: {
             ...BASE,
-            PKV: 1,
-            PKPV: cents(400),     // employee private base health+care monthly in cents
-            PKPVAGZ: cents(100),  // employer subsidy monthly in cents
-            RE4: cents(3500),
+            isPrivateHealthInsured: 1,
+            privateHealthEmployeeMonthlyCents: cents(400),
+            privateHealthEmployerMonthlyCents: cents(100),
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "H) Pflege Sachsen (PVS=1) + childless surcharge (PVZ=1)",
+        name: "H) Care insurance: Saxony rules + childless surcharge",
         inputs: {
             ...BASE,
-            PVS: 1,
-            PVZ: 1,
-            RE4: cents(3500),
+            isSaxonyCareRules: 1,
+            isChildlessCareSurcharge: 1,
+            grossWageCents: cents(3500),
         },
     },
     {
-        name: "I) Sonstige Bezüge: 3500€ monthly + one-time bonus SONSTB=5000€; requires JRE4/JVBEZ set",
+        name: "I) One-time pay: monthly 3500€ + 5000€ bonus (needs annualGross*)",
         inputs: {
             ...BASE,
-            RE4: cents(3500),
-            // else branch in MSONST requires SONSTB != 0 (or MBV != 0)
-            SONSTB: cents(5000), // 500000
-            // required by spec note: JRE4/JVBEZ should be provided when SONSTB used
-            // (use annualized baseline approximations)
-            JRE4: cents(3500 * 12),
-            JVBEZ: cents(0),
-            VBS: cents(0),
+            grossWageCents: cents(3500),
+
+            oneTimePayCents: cents(5000),
+
+            // required for one-time pay logic (spec note)
+            annualGrossCents: cents(3500 * 12),
+            annualPensionCents: cents(0),
+            oneTimePensionCents: cents(0),
         },
     },
 ];

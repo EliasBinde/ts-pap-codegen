@@ -24,197 +24,197 @@ export type PapInputs = {
   /**
    * 1, wenn die Anwendung des Faktorverfahrens gewählt wurden (nur in Steuerklasse IV)
    */
-  af: number;
+  useFactorMethod: number;
   /**
    * Auf die Vollendung des 64. Lebensjahres folgende Kalenderjahr (erforderlich, wenn ALTER1=1)
    */
-  AJAHR: number;
+  ageReliefYear: number;
   /**
    * 1, wenn das 64. Lebensjahr zu Beginn des Kalenderjahres vollendet wurde, in dem der Lohnzahlungszeitraum endet (§ 24 a EStG), sonst = 0
    */
-  ALTER1: number;
+  isAgeReliefEligible: number;
   /**
    * Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der Arbeitslosenversicherung pflichtversichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0
    */
-  ALV: number;
+  noUnemploymentInsurance: number;
   /**
    * eingetragener Faktor mit drei Nachkommastellen
    */
-  f: number;
+  taxFactor: number;
   /**
    * Jahresfreibetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)
    */
-  JFREIB: Decimal;
+  annualAllowanceCents: Decimal;
   /**
    * Jahreshinzurechnungsbetrag für die Ermittlung der Lohnsteuer für die sonstigen Bezüge sowie für Vermögensbeteiligungen nach § 19a Absatz 1 und 4 EStG nach Maßgabe der elektronischen Lohnsteuerabzugsmerkmale nach § 39e EStG oder der Eintragung auf der Bescheinigung für den Lohnsteuerabzug 2026 in Cent (ggf. 0)
    */
-  JHINZU: Decimal;
+  annualAddbackCents: Decimal;
   /**
    * Voraussichtlicher Jahresarbeitslohn ohne sonstige Bezüge (d.h. auch ohne die zu besteuernden Vorteile bei Vermögensbeteiligungen, § 19a Absatz 4 EStG) in Cent. Anmerkung: Die Eingabe dieses Feldes (ggf. 0) ist erforderlich bei Eingaben zu sonstigen Bezügen (Feld SONSTB). Sind in einem vorangegangenen Abrechnungszeitraum bereits sonstige Bezüge gezahlt worden, so sind sie dem voraussichtlichen Jahresarbeitslohn hinzuzurechnen. Gleiches gilt für zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG).
    */
-  JRE4: Decimal;
+  annualGrossCents: Decimal;
   /**
    * In JRE4 enthaltene Entschädigungen nach § 24 Nummer 1 EStG und zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG) in Cent
    */
-  JRE4ENT: Decimal;
+  annualCompCents: Decimal;
   /**
    * In JRE4 enthaltene Versorgungsbezüge in Cent (ggf. 0)
    */
-  JVBEZ: Decimal;
+  annualPensionCents: Decimal;
   /**
    * Merker für die Vorsorgepauschale 0 = der Arbeitnehmer ist in der gesetzlichen Rentenversicherung oder einer berufsständischen Versorgungseinrichtung pflichtversichert oder bei Befreiung von der Versicherungspflicht freiwillig versichert; es gilt die allgemeine Beitragsbemessungsgrenze 1 = wenn nicht 0
    */
-  KRV: number;
+  noPublicPensionInsurance: number;
   /**
    * Kassenindividueller Zusatzbeitragssatz bei einem gesetzlich krankenversicherten Arbeitnehmer in Prozent (bspw. 2,50 für 2,50 %) mit 2 Dezimalstellen. Es ist der volle Zusatzbeitragssatz anzugeben. Die Aufteilung in Arbeitnehmer- und Arbeitgeber- anteil erfolgt im Programmablauf.
    */
-  KVZ: Decimal;
+  healthAddOnRatePct: Decimal;
   /**
    * Lohnzahlungszeitraum: 1 = Jahr 2 = Monat 3 = Woche 4 = Tag
    */
-  LZZ: number;
+  payPeriod: number;
   /**
    * Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Freibetrag für den Lohnzahlungszeitraum in Cent
    */
-  LZZFREIB: Decimal;
+  allowanceCents: Decimal;
   /**
    * Der als elektronisches Lohnsteuerabzugsmerkmal für den Arbeitgeber nach § 39e EStG festgestellte oder in der Bescheinigung für den Lohnsteuerabzug 2026 eingetragene Hinzurechnungsbetrag für den Lohnzahlungszeitraum in Cent
    */
-  LZZHINZU: Decimal;
+  addbackCents: Decimal;
   /**
    * Nicht zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) in Cent
    */
-  MBV: Decimal;
+  nonTaxableEquityBenefitsCents: Decimal;
   /**
    * Dem Arbeitgeber mitgeteilte Beiträge des Arbeitnehmers für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben
    */
-  PKPV: Decimal;
+  privateHealthEmployeeMonthlyCents: Decimal;
   /**
    * Arbeitgeberzuschuss für eine private Basiskranken- bzw. Pflege-Pflichtversicherung im Sinne des § 10 Absatz 1 Nummer 3 EStG in Cent; der Wert ist unabhängig vom Lohnzahlungszeitraum immer als Monatsbetrag anzugeben
    */
-  PKPVAGZ: Decimal;
+  privateHealthEmployerMonthlyCents: Decimal;
   /**
    * Krankenversicherung: 0 = gesetzlich krankenversicherte Arbeitnehmer 1 = ausschließlich privat krankenversicherte Arbeitnehmer
    */
-  PKV: number;
+  isPrivateHealthInsured: number;
   /**
    * Zahl der beim Arbeitnehmer zu berücksichtigenden Beitragsabschläge in der sozialen Pflegeversicherung bei mehr als einem Kind 0 = kein Abschlag 1 = Beitragsabschlag für das 2. Kind 2 = Beitragsabschläge für das 2. und 3. Kind 3 = Beitragsabschläge für 2. bis 4. Kinder 4 = Beitragsabschläge für 2. bis 5. oder mehr Kinder
    */
-  PVA: Decimal;
+  careDiscountChildren: Decimal;
   /**
    * 1, wenn bei der sozialen Pflegeversicherung die Besonderheiten in Sachsen zu berücksichtigen sind bzw. zu berücksichtigen wären
    */
-  PVS: number;
+  isSaxonyCareRules: number;
   /**
    * 1, wenn er der Arbeitnehmer den Zuschlag zur sozialen Pflegeversicherung zu zahlen hat
    */
-  PVZ: number;
+  isChildlessCareSurcharge: number;
   /**
    * Religionsgemeinschaft des Arbeitnehmers lt. elektronischer Lohnsteuerabzugsmerkmale oder der Bescheinigung für den Lohnsteuerabzug 2026 (bei keiner Religionszugehörigkeit = 0)
    */
-  R: number;
+  religionCode: number;
   /**
    * Steuerpflichtiger Arbeitslohn für den Lohnzahlungszeitraum vor Berücksichtigung des Versorgungsfreibetrags und des Zuschlags zum Versorgungsfreibetrag, des Altersentlastungsbetrags und des als elektronisches Lohnsteuerabzugsmerkmal festgestellten oder in der Bescheinigung für den Lohnsteuerabzug 2026 für den Lohnzahlungszeitraum eingetragenen Freibetrags bzw. Hinzurechnungsbetrags in Cent
    */
-  RE4: Decimal;
+  grossWageCents: Decimal;
   /**
    * Sonstige Bezüge einschließlich zu besteuernde Vorteile bei Vermögensbeteiligungen und Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen, in Cent (ggf. 0)
    */
-  SONSTB: Decimal;
+  oneTimePayCents: Decimal;
   /**
    * In SONSTB enthaltene Entschädigungen nach § 24 Nummer 1 EStG sowie zu besteuernde Vorteile bei Vermögensbeteiligungen (§ 19a Absatz 4 EStG), in Cent
    */
-  SONSTENT: Decimal;
+  oneTimeCompCents: Decimal;
   /**
    * Sterbegeld bei Versorgungsbezügen sowie Kapitalauszahlungen/Abfindungen (in SONSTB enthalten), in Cent
    */
-  STERBE: Decimal;
+  deathBenefitCents: Decimal;
   /**
    * Steuerklasse: 1 = I 2 = II 3 = III 4 = IV 5 = V 6 = VI
    */
-  STKL: number;
+  taxClass: number;
   /**
    * In RE4 enthaltene Versorgungsbezüge in Cent (ggf. 0) ggf. unter Berücksichtigung einer geänderten Bemessungsgrundlage nach § 19 Absatz 2 Satz 10 und 11 EStG
    */
-  VBEZ: Decimal;
+  pensionWageCents: Decimal;
   /**
    * Versorgungsbezug im Januar 2005 bzw. für den ersten vollen Monat, wenn der Versorgungsbezug erstmalig nach Januar 2005 gewährt wurde, in Cent
    */
-  VBEZM: Decimal;
+  pensionJan2005Cents: Decimal;
   /**
    * Voraussichtliche Sonderzahlungen von Versorgungsbezügen im Kalenderjahr des Versorgungsbeginns bei Versorgungsempfängern ohne Sterbegeld, Kapitalauszahlungen/Abfindungen in Cent
    */
-  VBEZS: Decimal;
+  pensionSpecialPayCents: Decimal;
   /**
    * In SONSTB enthaltene Versorgungsbezüge einschließlich Sterbegeld in Cent (ggf. 0)
    */
-  VBS: Decimal;
+  oneTimePensionCents: Decimal;
   /**
    * Jahr, in dem der Versorgungsbezug erstmalig gewährt wurde; werden mehrere Versorgungsbezüge gezahlt, wird aus Vereinfachungsgründen für die Berechnung das Jahr des ältesten erstmaligen Bezugs herangezogen; auf die Möglichkeit der getrennten Abrechnung verschiedenartiger Bezüge (§ 39e Absatz 5a EStG) wird im Übrigen verwiesen
    */
-  VJAHR: number;
+  pensionStartYear: number;
   /**
    * Zahl der Freibeträge für Kinder (eine Dezimalstelle, nur bei Steuerklassen I, II, III und IV)
    */
-  ZKF: Decimal;
+  childAllowance: Decimal;
   /**
    * Zahl der Monate, für die Versorgungsbezüge gezahlt werden [nur erforderlich bei Jahresberechnung (LZZ = 1)]
    */
-  ZMVB: number;
+  pensionMonthsPaid: number;
 };
 
 export type PapOutputs_STANDARD = {
   /**
    * Bemessungsgrundlage für die Kirchenlohnsteuer in Cent
    */
-  BK: Decimal;
+  churchTaxBaseCents: Decimal;
   /**
    * Bemessungsgrundlage der sonstigen Bezüge für die Kirchenlohnsteuer in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern BK (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
    */
-  BKS: Decimal;
+  oneTimeChurchTaxBaseCents: Decimal;
   /**
    * Für den Lohnzahlungszeitraum einzubehaltende Lohnsteuer in Cent
    */
-  LSTLZZ: Decimal;
+  wageTaxCents: Decimal;
   /**
    * Für den Lohnzahlungszeitraum einzubehaltender Solidaritätszuschlag in Cent
    */
-  SOLZLZZ: Decimal;
+  solidaritySurchargeCents: Decimal;
   /**
    * Solidaritätszuschlag für sonstige Bezüge in Cent. Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern SOLZLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
    */
-  SOLZS: Decimal;
+  oneTimeSolidaritySurchargeCents: Decimal;
   /**
    * Lohnsteuer für sonstige Bezüge in Cent Hinweis: Negativbeträge, die aus nicht zu besteuernden Vorteilen bei Vermögensbeteiligungen (§ 19a Absatz 1 Satz 4 EStG) resultieren, mindern LSTLZZ (maximal bis 0). Der Sonderausgabenabzug für tatsächlich erbrachte Vorsorgeaufwendungen im Rahmen der Veranlagung zur Einkommensteuer bleibt unberührt.
    */
-  STS: Decimal;
+  oneTimeWageTaxCents: Decimal;
 };
 
 export type PapOutputs_DBA = {
   /**
    * Verbrauchter Freibetrag bei Berechnung des laufenden Arbeitslohns, in Cent
    */
-  VFRB: Decimal;
+  usedAllowanceCurrentCents: Decimal;
   /**
    * Verbrauchter Freibetrag bei Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
    */
-  VFRBS1: Decimal;
+  usedAllowanceAnnualCents: Decimal;
   /**
    * Verbrauchter Freibetrag bei Berechnung der sonstigen Bezüge, in Cent
    */
-  VFRBS2: Decimal;
+  usedAllowanceOneTimeCents: Decimal;
   /**
    * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des laufenden Arbeitslohns, in Cent
    */
-  WVFRB: Decimal;
+  availableZveOverBasicAllowanceCurrentCents: Decimal;
   /**
    * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung des voraussichtlichen Jahresarbeitslohns, in Cent
    */
-  WVFRBO: Decimal;
+  availableZveOverBasicAllowanceAnnualCents: Decimal;
   /**
    * Für die weitergehende Berücksichtigung des Steuerfreibetrags nach dem DBA Türkei verfügbares ZVE über dem Grundfreibetrag bei der Berechnung der sonstigen Bezüge, in Cent
    */
-  WVFRBM: Decimal;
+  availableZveOverBasicAllowanceOneTimeCents: Decimal;
 };
 
 export type PapOutputs = {
@@ -586,7 +586,7 @@ type FlatOutputs = {
   WVFRBM: Decimal;
 };
 
-type Scope = PapInputs & Internals & Constants & FlatOutputs;
+type Scope = Internals & Constants & FlatOutputs;
 
 const CONST: Constants = {
   TAB1: [Decimal(0), Decimal(0.4), Decimal(0.384), Decimal(0.368), Decimal(0.352), Decimal(0.336), Decimal(0.32), Decimal(0.304), Decimal(0.288), Decimal(0.272), Decimal(0.256), Decimal(0.24), Decimal(0.224), Decimal(0.208), Decimal(0.192), Decimal(0.176), Decimal(0.16), Decimal(0.152), Decimal(0.144), Decimal(0.14), Decimal(0.136), Decimal(0.132), Decimal(0.128), Decimal(0.124), Decimal(0.12), Decimal(0.116), Decimal(0.112), Decimal(0.108), Decimal(0.104), Decimal(0.1), Decimal(0.096), Decimal(0.092), Decimal(0.088), Decimal(0.084), Decimal(0.08), Decimal(0.076), Decimal(0.072), Decimal(0.068), Decimal(0.064), Decimal(0.06), Decimal(0.056), Decimal(0.052), Decimal(0.048), Decimal(0.044), Decimal(0.04), Decimal(0.036), Decimal(0.032), Decimal(0.028), Decimal(0.024), Decimal(0.02), Decimal(0.016), Decimal(0.012), Decimal(0.008), Decimal(0.004), Decimal(0)],
@@ -607,7 +607,7 @@ const CONST: Constants = {
   ZAHL10000: Decimal(10000),
 };
 
-const DEFAULT_INPUTS: Partial<PapInputs> = {
+const DEFAULT_INPUTS: Record<string, any> = {
   af: 1,
   AJAHR: 0,
   ALTER1: 0,
@@ -731,7 +731,7 @@ const DEFAULT_OUTPUTS: Partial<FlatOutputs> = {
   WVFRBM: Decimal(0),
 };
 
-function MPARA(s: Scope): void {
+function MPARA(s: Scope & Record<string, any>): void {
   s.BBGRVALV = Decimal(101400);
   s.AVSATZAN = Decimal(0.013);
   s.RVSATZAN = Decimal(0.093);
@@ -754,7 +754,7 @@ function MPARA(s: Scope): void {
   s.SOLZFREI = Decimal(20350);
 }
 
-function MRE4JL(s: Scope): void {
+function MRE4JL(s: Scope & Record<string, any>): void {
   if (s.LZZ === 1) {
     s.ZRE4J = s.RE4.div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
     s.ZVBEZJ = s.VBEZ.div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
@@ -785,7 +785,7 @@ function MRE4JL(s: Scope): void {
   }
 }
 
-function MRE4(s: Scope): void {
+function MRE4(s: Scope & Record<string, any>): void {
   if (s.ZVBEZJ.cmp(Decimal(0)) === 0) {
     s.FVBZ = Decimal(0);
     s.FVB = Decimal(0);
@@ -837,7 +837,7 @@ function MRE4(s: Scope): void {
   MRE4ALTE(s);
 }
 
-function MRE4ALTE(s: Scope): void {
+function MRE4ALTE(s: Scope & Record<string, any>): void {
   if (s.ALTER1 === 0) {
     s.ALTE = Decimal(0);
   } else {
@@ -859,7 +859,7 @@ function MRE4ALTE(s: Scope): void {
   }
 }
 
-function MRE4ABZ(s: Scope): void {
+function MRE4ABZ(s: Scope & Record<string, any>): void {
   s.ZRE4 = (s.ZRE4J.sub(s.FVB).sub(s.ALTE).sub(s.JLFREIB).add(s.JLHINZU)).toDecimalPlaces(2, Decimal.ROUND_DOWN);
   if (s.ZRE4.cmp(Decimal(0)) < 0) {
     s.ZRE4 = Decimal(0);
@@ -871,7 +871,7 @@ function MRE4ABZ(s: Scope): void {
   }
 }
 
-function MBERECH(s: Scope): void {
+function MBERECH(s: Scope & Record<string, any>): void {
   MZTABFB(s);
   s.VFRB = ((s.ANP.add(s.FVB.add(s.FVBZ))).mul(s.ZAHL100)).toDecimalPlaces(0, Decimal.ROUND_DOWN);
   MLSTJAHR(s);
@@ -892,7 +892,7 @@ function MBERECH(s: Scope): void {
   MSOLZ(s);
 }
 
-function MZTABFB(s: Scope): void {
+function MZTABFB(s: Scope & Record<string, any>): void {
   s.ANP = Decimal(0);
   if (s.ZVBEZ.cmp(Decimal(0)) >= 0 && s.ZVBEZ.cmp(s.FVBZ) < 0) {
     s.FVBZ = s.ZVBEZ.trunc();
@@ -950,19 +950,19 @@ function MZTABFB(s: Scope): void {
   s.ZTABFB = (s.EFA.add(s.ANP).add(s.SAP).add(s.FVBZ)).toDecimalPlaces(2, Decimal.ROUND_DOWN);
 }
 
-function MLSTJAHR(s: Scope): void {
+function MLSTJAHR(s: Scope & Record<string, any>): void {
   UPEVP(s);
   s.ZVE = s.ZRE4.sub(s.ZTABFB).sub(s.VSP);
   UPMLST(s);
 }
 
-function UPLSTLZZ(s: Scope): void {
+function UPLSTLZZ(s: Scope & Record<string, any>): void {
   s.JW = s.LSTJAHR.mul(s.ZAHL100);
   UPANTEIL(s);
   s.LSTLZZ = s.ANTEIL1;
 }
 
-function UPMLST(s: Scope): void {
+function UPMLST(s: Scope & Record<string, any>): void {
   if (s.ZVE.cmp(s.ZAHL1) < 0) {
     s.ZVE = Decimal(0);
     s.X = Decimal(0);
@@ -976,7 +976,7 @@ function UPMLST(s: Scope): void {
   }
 }
 
-function UPEVP(s: Scope): void {
+function UPEVP(s: Scope & Record<string, any>): void {
   if (s.KRV === 1) {
     s.VSPR = Decimal(0);
   } else {
@@ -997,7 +997,7 @@ function UPEVP(s: Scope): void {
   }
 }
 
-function MVSPKVPV(s: Scope): void {
+function MVSPKVPV(s: Scope & Record<string, any>): void {
   if (s.ZRE4VP.cmp(s.BBGKVPV) > 0) {
     s.ZRE4VPR = s.BBGKVPV;
   } else {
@@ -1020,7 +1020,7 @@ function MVSPKVPV(s: Scope): void {
   s.VSP = s.VSPKVPV.add(s.VSPR).toDecimalPlaces(0, Decimal.ROUND_UP);
 }
 
-function MVSPHB(s: Scope): void {
+function MVSPHB(s: Scope & Record<string, any>): void {
   if (s.ZRE4VP.cmp(s.BBGRVALV) > 0) {
     s.ZRE4VPR = s.BBGRVALV;
   } else {
@@ -1037,7 +1037,7 @@ function MVSPHB(s: Scope): void {
   }
 }
 
-function MST5_6(s: Scope): void {
+function MST5_6(s: Scope & Record<string, any>): void {
   s.ZZX = s.X;
   if (s.ZZX.cmp(s.W2STKL5) > 0) {
     s.ZX = s.W2STKL5;
@@ -1065,7 +1065,7 @@ function MST5_6(s: Scope): void {
   }
 }
 
-function UP5_6(s: Scope): void {
+function UP5_6(s: Scope & Record<string, any>): void {
   s.X = (s.ZX.mul(Decimal(1.25))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
   UPTAB26(s);
   s.ST1 = s.ST;
@@ -1081,7 +1081,7 @@ function UP5_6(s: Scope): void {
   }
 }
 
-function MSOLZ(s: Scope): void {
+function MSOLZ(s: Scope & Record<string, any>): void {
   s.SOLZFREI = (s.SOLZFREI.mul(Decimal(s.KZTAB)));
   if (s.JBMG.cmp(s.SOLZFREI) > 0) {
     s.SOLZJ = (s.JBMG.mul(Decimal(5.5))).div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
@@ -1104,7 +1104,7 @@ function MSOLZ(s: Scope): void {
   }
 }
 
-function UPANTEIL(s: Scope): void {
+function UPANTEIL(s: Scope & Record<string, any>): void {
   if (s.LZZ === 1) {
     s.ANTEIL1 = s.JW;
   } else {
@@ -1120,7 +1120,7 @@ function UPANTEIL(s: Scope): void {
   }
 }
 
-function MSONST(s: Scope): void {
+function MSONST(s: Scope & Record<string, any>): void {
   s.LZZ = 1;
   if (s.ZMVB === 0) {
     s.ZMVB = 12;
@@ -1147,7 +1147,7 @@ function MSONST(s: Scope): void {
   }
 }
 
-function STSMIN(s: Scope): void {
+function STSMIN(s: Scope & Record<string, any>): void {
   if (s.STS.cmp(Decimal(0)) < 0) {
     if (s.MBV.cmp(Decimal(0)) === 0) {
     } else {
@@ -1176,7 +1176,7 @@ function STSMIN(s: Scope): void {
   }
 }
 
-function MSOLZSTS(s: Scope): void {
+function MSOLZSTS(s: Scope & Record<string, any>): void {
   if (s.ZKF.cmp(Decimal(0)) > 0) {
     s.SOLZSZVE = s.ZVE.sub(s.KFB);
   } else {
@@ -1201,7 +1201,7 @@ function MSOLZSTS(s: Scope): void {
   }
 }
 
-function MOSONST(s: Scope): void {
+function MOSONST(s: Scope & Record<string, any>): void {
   s.ZRE4J = (s.JRE4.div(s.ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN);
   s.ZVBEZJ = (s.JVBEZ.div(s.ZAHL100)).toDecimalPlaces(2, Decimal.ROUND_DOWN);
   s.JLFREIB = s.JFREIB.div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
@@ -1219,7 +1219,7 @@ function MOSONST(s: Scope): void {
   s.LSTOSO = s.ST.mul(s.ZAHL100);
 }
 
-function MRE4SONST(s: Scope): void {
+function MRE4SONST(s: Scope & Record<string, any>): void {
   MRE4(s);
   s.FVB = s.FVBSO;
   MRE4ABZ(s);
@@ -1229,7 +1229,7 @@ function MRE4SONST(s: Scope): void {
   s.VFRBS2 = ((((s.ANP.add(s.FVB).add(s.FVBZ))).mul(s.ZAHL100))).sub(s.VFRBS1);
 }
 
-function UPTAB26(s: Scope): void {
+function UPTAB26(s: Scope & Record<string, any>): void {
   if (s.X.cmp(s.GFB.add(s.ZAHL1)) < 0) {
     s.ST = Decimal(0);
   } else {
@@ -1258,18 +1258,89 @@ function UPTAB26(s: Scope): void {
 }
 
 export function computePAP(inputs: Partial<PapInputs>): PapOutputs {
-  // required input checks
-  if ((inputs as any).R == null && (DEFAULT_INPUTS as any).R == null) {
-    throw new Error("Missing required input: R");
+  // required input checks (accept pretty or raw keys)
+  if ((inputs as any).R == null && (inputs as any).religionCode == null && (DEFAULT_INPUTS as any).R == null) {
+    throw new Error("Missing required input: religionCode (aka R)");
   }
 
-  const s: Scope = {
+  const s: (Scope & Record<string, any>) = {
     ...(CONST as any),
     ...(DEFAULT_OUTPUTS as any),
     ...(DEFAULT_INTERNALS as any),
     ...(DEFAULT_INPUTS as any),
-    ...(inputs as any),
-  } as Scope;
+  } as any;
+
+  // apply user inputs (raw PAP keys and/or pretty keys if enabled)
+  if ((inputs as any).af != null) (s as any).af = (inputs as any).af;
+  if ((inputs as any).useFactorMethod != null) (s as any).af = (inputs as any).useFactorMethod;
+  if ((inputs as any).AJAHR != null) (s as any).AJAHR = (inputs as any).AJAHR;
+  if ((inputs as any).ageReliefYear != null) (s as any).AJAHR = (inputs as any).ageReliefYear;
+  if ((inputs as any).ALTER1 != null) (s as any).ALTER1 = (inputs as any).ALTER1;
+  if ((inputs as any).isAgeReliefEligible != null) (s as any).ALTER1 = (inputs as any).isAgeReliefEligible;
+  if ((inputs as any).ALV != null) (s as any).ALV = (inputs as any).ALV;
+  if ((inputs as any).noUnemploymentInsurance != null) (s as any).ALV = (inputs as any).noUnemploymentInsurance;
+  if ((inputs as any).f != null) (s as any).f = (inputs as any).f;
+  if ((inputs as any).taxFactor != null) (s as any).f = (inputs as any).taxFactor;
+  if ((inputs as any).JFREIB != null) (s as any).JFREIB = (inputs as any).JFREIB;
+  if ((inputs as any).annualAllowanceCents != null) (s as any).JFREIB = (inputs as any).annualAllowanceCents;
+  if ((inputs as any).JHINZU != null) (s as any).JHINZU = (inputs as any).JHINZU;
+  if ((inputs as any).annualAddbackCents != null) (s as any).JHINZU = (inputs as any).annualAddbackCents;
+  if ((inputs as any).JRE4 != null) (s as any).JRE4 = (inputs as any).JRE4;
+  if ((inputs as any).annualGrossCents != null) (s as any).JRE4 = (inputs as any).annualGrossCents;
+  if ((inputs as any).JRE4ENT != null) (s as any).JRE4ENT = (inputs as any).JRE4ENT;
+  if ((inputs as any).annualCompCents != null) (s as any).JRE4ENT = (inputs as any).annualCompCents;
+  if ((inputs as any).JVBEZ != null) (s as any).JVBEZ = (inputs as any).JVBEZ;
+  if ((inputs as any).annualPensionCents != null) (s as any).JVBEZ = (inputs as any).annualPensionCents;
+  if ((inputs as any).KRV != null) (s as any).KRV = (inputs as any).KRV;
+  if ((inputs as any).noPublicPensionInsurance != null) (s as any).KRV = (inputs as any).noPublicPensionInsurance;
+  if ((inputs as any).KVZ != null) (s as any).KVZ = (inputs as any).KVZ;
+  if ((inputs as any).healthAddOnRatePct != null) (s as any).KVZ = (inputs as any).healthAddOnRatePct;
+  if ((inputs as any).LZZ != null) (s as any).LZZ = (inputs as any).LZZ;
+  if ((inputs as any).payPeriod != null) (s as any).LZZ = (inputs as any).payPeriod;
+  if ((inputs as any).LZZFREIB != null) (s as any).LZZFREIB = (inputs as any).LZZFREIB;
+  if ((inputs as any).allowanceCents != null) (s as any).LZZFREIB = (inputs as any).allowanceCents;
+  if ((inputs as any).LZZHINZU != null) (s as any).LZZHINZU = (inputs as any).LZZHINZU;
+  if ((inputs as any).addbackCents != null) (s as any).LZZHINZU = (inputs as any).addbackCents;
+  if ((inputs as any).MBV != null) (s as any).MBV = (inputs as any).MBV;
+  if ((inputs as any).nonTaxableEquityBenefitsCents != null) (s as any).MBV = (inputs as any).nonTaxableEquityBenefitsCents;
+  if ((inputs as any).PKPV != null) (s as any).PKPV = (inputs as any).PKPV;
+  if ((inputs as any).privateHealthEmployeeMonthlyCents != null) (s as any).PKPV = (inputs as any).privateHealthEmployeeMonthlyCents;
+  if ((inputs as any).PKPVAGZ != null) (s as any).PKPVAGZ = (inputs as any).PKPVAGZ;
+  if ((inputs as any).privateHealthEmployerMonthlyCents != null) (s as any).PKPVAGZ = (inputs as any).privateHealthEmployerMonthlyCents;
+  if ((inputs as any).PKV != null) (s as any).PKV = (inputs as any).PKV;
+  if ((inputs as any).isPrivateHealthInsured != null) (s as any).PKV = (inputs as any).isPrivateHealthInsured;
+  if ((inputs as any).PVA != null) (s as any).PVA = (inputs as any).PVA;
+  if ((inputs as any).careDiscountChildren != null) (s as any).PVA = (inputs as any).careDiscountChildren;
+  if ((inputs as any).PVS != null) (s as any).PVS = (inputs as any).PVS;
+  if ((inputs as any).isSaxonyCareRules != null) (s as any).PVS = (inputs as any).isSaxonyCareRules;
+  if ((inputs as any).PVZ != null) (s as any).PVZ = (inputs as any).PVZ;
+  if ((inputs as any).isChildlessCareSurcharge != null) (s as any).PVZ = (inputs as any).isChildlessCareSurcharge;
+  if ((inputs as any).R != null) (s as any).R = (inputs as any).R;
+  if ((inputs as any).religionCode != null) (s as any).R = (inputs as any).religionCode;
+  if ((inputs as any).RE4 != null) (s as any).RE4 = (inputs as any).RE4;
+  if ((inputs as any).grossWageCents != null) (s as any).RE4 = (inputs as any).grossWageCents;
+  if ((inputs as any).SONSTB != null) (s as any).SONSTB = (inputs as any).SONSTB;
+  if ((inputs as any).oneTimePayCents != null) (s as any).SONSTB = (inputs as any).oneTimePayCents;
+  if ((inputs as any).SONSTENT != null) (s as any).SONSTENT = (inputs as any).SONSTENT;
+  if ((inputs as any).oneTimeCompCents != null) (s as any).SONSTENT = (inputs as any).oneTimeCompCents;
+  if ((inputs as any).STERBE != null) (s as any).STERBE = (inputs as any).STERBE;
+  if ((inputs as any).deathBenefitCents != null) (s as any).STERBE = (inputs as any).deathBenefitCents;
+  if ((inputs as any).STKL != null) (s as any).STKL = (inputs as any).STKL;
+  if ((inputs as any).taxClass != null) (s as any).STKL = (inputs as any).taxClass;
+  if ((inputs as any).VBEZ != null) (s as any).VBEZ = (inputs as any).VBEZ;
+  if ((inputs as any).pensionWageCents != null) (s as any).VBEZ = (inputs as any).pensionWageCents;
+  if ((inputs as any).VBEZM != null) (s as any).VBEZM = (inputs as any).VBEZM;
+  if ((inputs as any).pensionJan2005Cents != null) (s as any).VBEZM = (inputs as any).pensionJan2005Cents;
+  if ((inputs as any).VBEZS != null) (s as any).VBEZS = (inputs as any).VBEZS;
+  if ((inputs as any).pensionSpecialPayCents != null) (s as any).VBEZS = (inputs as any).pensionSpecialPayCents;
+  if ((inputs as any).VBS != null) (s as any).VBS = (inputs as any).VBS;
+  if ((inputs as any).oneTimePensionCents != null) (s as any).VBS = (inputs as any).oneTimePensionCents;
+  if ((inputs as any).VJAHR != null) (s as any).VJAHR = (inputs as any).VJAHR;
+  if ((inputs as any).pensionStartYear != null) (s as any).VJAHR = (inputs as any).pensionStartYear;
+  if ((inputs as any).ZKF != null) (s as any).ZKF = (inputs as any).ZKF;
+  if ((inputs as any).childAllowance != null) (s as any).ZKF = (inputs as any).childAllowance;
+  if ((inputs as any).ZMVB != null) (s as any).ZMVB = (inputs as any).ZMVB;
+  if ((inputs as any).pensionMonthsPaid != null) (s as any).ZMVB = (inputs as any).pensionMonthsPaid;
 
   MPARA(s);
   MRE4JL(s);
@@ -1280,20 +1351,20 @@ export function computePAP(inputs: Partial<PapInputs>): PapOutputs {
   MSONST(s);
   return {
     STANDARD: {
-      BK: s.BK,
-      BKS: s.BKS,
-      LSTLZZ: s.LSTLZZ,
-      SOLZLZZ: s.SOLZLZZ,
-      SOLZS: s.SOLZS,
-      STS: s.STS,
+      churchTaxBaseCents: s.BK,
+      oneTimeChurchTaxBaseCents: s.BKS,
+      wageTaxCents: s.LSTLZZ,
+      solidaritySurchargeCents: s.SOLZLZZ,
+      oneTimeSolidaritySurchargeCents: s.SOLZS,
+      oneTimeWageTaxCents: s.STS,
     },
     DBA: {
-      VFRB: s.VFRB,
-      VFRBS1: s.VFRBS1,
-      VFRBS2: s.VFRBS2,
-      WVFRB: s.WVFRB,
-      WVFRBO: s.WVFRBO,
-      WVFRBM: s.WVFRBM,
+      usedAllowanceCurrentCents: s.VFRB,
+      usedAllowanceAnnualCents: s.VFRBS1,
+      usedAllowanceOneTimeCents: s.VFRBS2,
+      availableZveOverBasicAllowanceCurrentCents: s.WVFRB,
+      availableZveOverBasicAllowanceAnnualCents: s.WVFRBO,
+      availableZveOverBasicAllowanceOneTimeCents: s.WVFRBM,
     },
   };
 }
