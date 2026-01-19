@@ -11,9 +11,8 @@ import {
     Decimal,
     type PapInputs,
     type PapOutputs,
-} from "./output/pap";
+} from "./output/Lohnsteuer2026.ts";
 
-// Helpers
 const cents = (eur: number) => Decimal(Math.round(eur * 100));
 
 const asNumber = (d: any) => Number(d);

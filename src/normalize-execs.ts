@@ -73,23 +73,32 @@ function normalizeEqualityOps(t: string): string {
 
 function normalizeBigDecimalValueOf(t: string): string {
     let s = t;
+    let from = 0;
 
-    for (;;) {
-        const idx = s.indexOf("BigDecimal.valueOf(");
+    while (true) {
+        const idx = s.indexOf("BigDecimal.valueOf", from);
         if (idx === -1) break;
 
-        const open = idx + "BigDecimal.valueOf".length; // '('
-        if (s.charAt(open) !== "(") break;
+        let open = idx + "BigDecimal.valueOf".length;
+        while (s.charAt(open) === " ") open++; // allow "valueOf ("
+
+        if (s.charAt(open) !== "(") {
+            from = idx + 1;
+            continue;
+        }
 
         const close = findMatchingParen(s, open);
         if (close === -1) break;
 
         const inner = s.slice(open + 1, close).trim();
         s = s.slice(0, idx) + `Decimal(${inner})` + s.slice(close + 1);
+
+        from = idx + `Decimal(${inner})`.length;
     }
 
     return s;
 }
+
 function normalizeCmpComparisons(t: string): string {
     let s = t;
     let from = 0;
@@ -161,8 +170,45 @@ function normalizeCmpComparisons(t: string): string {
 
     return s;
 }
+function normalizeJavaBigDecimalCtor(t: string): string {
+    let s = t;
+    let from = 0;
+
+    while (true) {
+        const idx = s.indexOf("new", from);
+        if (idx === -1) break;
+
+        // match "new BigDecimal" or "new java.math.BigDecimal"
+        const head = s.slice(idx);
+        const m = /^new\s+(?:java\.math\.)?BigDecimal\s*/.exec(head);
+        if (!m) {
+            from = idx + 3;
+            continue;
+        }
+
+        const open = idx + m[0].length; // should point at '('
+        if (s.charAt(open) !== "(") {
+            from = open + 1;
+            continue;
+        }
+
+        const close = findMatchingParen(s, open);
+        if (close === -1) break;
+
+        const inner = cleanWs(s.slice(open + 1, close));
+        s = s.slice(0, idx) + `Decimal(${inner})` + s.slice(close + 1);
+
+        from = idx + `Decimal(${inner})`.length;
+    }
+
+    return s;
+}
+
 function normalizeJavaBigDecimalCalls(s: string): string {
     let t = cleanWs(s);
+
+    t = normalizeJavaBigDecimalCtor(t);
+
 
     // constants
     t = t.replace(/\bBigDecimal\.ZERO\b/g, "Decimal(0)");

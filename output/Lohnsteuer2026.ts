@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // AUTO-GENERATED from PAP XML (normalized JSON)
 // This file is generated; edits may be overwritten.
 

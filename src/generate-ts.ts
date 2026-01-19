@@ -245,6 +245,7 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     const lines: string[] = [];
 
     // ---- Header/runtime (FIXED typings)
+    lines.push(`/* eslint-disable @typescript-eslint/no-explicit-any */`);
     lines.push(`// AUTO-GENERATED from PAP XML (normalized JSON)`);
     lines.push(`// This file is generated; edits may be overwritten.`);
     lines.push(``);

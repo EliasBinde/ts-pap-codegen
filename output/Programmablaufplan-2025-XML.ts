@@ -607,101 +607,101 @@ const CONST: Constants = {
   TAB4: [Decimal(0), Decimal(0.4), Decimal(0.384), Decimal(0.368), Decimal(0.352), Decimal(0.336), Decimal(0.32), Decimal(0.304), Decimal(0.288), Decimal(0.272), Decimal(0.256), Decimal(0.24), Decimal(0.224), Decimal(0.208), Decimal(0.192), Decimal(0.176), Decimal(0.16), Decimal(0.152), Decimal(0.144), Decimal(0.14), Decimal(0.136), Decimal(0.132), Decimal(0.128), Decimal(0.124), Decimal(0.12), Decimal(0.116), Decimal(0.112), Decimal(0.108), Decimal(0.104), Decimal(0.1), Decimal(0.096), Decimal(0.092), Decimal(0.088), Decimal(0.084), Decimal(0.08), Decimal(0.076), Decimal(0.072), Decimal(0.068), Decimal(0.064), Decimal(0.06), Decimal(0.056), Decimal(0.052), Decimal(0.048), Decimal(0.044), Decimal(0.04), Decimal(0.036), Decimal(0.032), Decimal(0.028), Decimal(0.024), Decimal(0.02), Decimal(0.016), Decimal(0.012), Decimal(0.008), Decimal(0.004), Decimal(0)],
   TAB5: [Decimal(0), Decimal(1900), Decimal(1824), Decimal(1748), Decimal(1672), Decimal(1596), Decimal(1520), Decimal(1444), Decimal(1368), Decimal(1292), Decimal(1216), Decimal(1140), Decimal(1064), Decimal(988), Decimal(912), Decimal(836), Decimal(760), Decimal(722), Decimal(684), Decimal(665), Decimal(646), Decimal(627), Decimal(608), Decimal(589), Decimal(570), Decimal(551), Decimal(532), Decimal(513), Decimal(494), Decimal(475), Decimal(456), Decimal(437), Decimal(418), Decimal(399), Decimal(380), Decimal(361), Decimal(342), Decimal(323), Decimal(304), Decimal(285), Decimal(266), Decimal(247), Decimal(228), Decimal(209), Decimal(190), Decimal(171), Decimal(152), Decimal(133), Decimal(114), Decimal(95), Decimal(76), Decimal(57), Decimal(38), Decimal(19), Decimal(0)],
   ZAHL1: Decimal(1),
-  ZAHL2: new BigDecimal(2),
-  ZAHL5: new BigDecimal(5),
-  ZAHL7: new BigDecimal(7),
-  ZAHL12: new BigDecimal(12),
-  ZAHL100: new BigDecimal(100),
-  ZAHL360: new BigDecimal(360),
-  ZAHL500: new BigDecimal(500),
-  ZAHL700: new BigDecimal(700),
-  ZAHL1000: new BigDecimal(1000),
-  ZAHL10000: new BigDecimal(10000),
+  ZAHL2: Decimal(2),
+  ZAHL5: Decimal(5),
+  ZAHL7: Decimal(7),
+  ZAHL12: Decimal(12),
+  ZAHL100: Decimal(100),
+  ZAHL360: Decimal(360),
+  ZAHL500: Decimal(500),
+  ZAHL700: Decimal(700),
+  ZAHL1000: Decimal(1000),
+  ZAHL10000: Decimal(10000),
 };
 
 const DEFAULT_INPUTS: Record<string, any> = {
   af: 1,
   f: 1.0,
   JRE4ENT: Decimal(0),
-  PKPV: new BigDecimal(0),
+  PKPV: Decimal(0),
   PKV: 0,
-  PVA: new BigDecimal(0),
+  PVA: Decimal(0),
   PVS: 0,
   PVZ: 0,
   SONSTENT: Decimal(0),
 };
 
 const DEFAULT_INTERNALS: Partial<Internals> = {
-  ALTE: new BigDecimal(0),
-  ANP: new BigDecimal(0),
-  ANTEIL1: new BigDecimal(0),
-  BMG: new BigDecimal(0),
-  BBGKVPV: new BigDecimal(0),
-  BBGRV: new BigDecimal(0),
-  DIFF: new BigDecimal(0),
-  EFA: new BigDecimal(0),
-  FVB: new BigDecimal(0),
-  FVBSO: new BigDecimal(0),
-  FVBZ: new BigDecimal(0),
-  FVBZSO: new BigDecimal(0),
-  GFB: new BigDecimal(0),
-  HBALTE: new BigDecimal(0),
-  HFVB: new BigDecimal(0),
-  HFVBZ: new BigDecimal(0),
-  HFVBZSO: new BigDecimal(0),
-  HOCH: new BigDecimal(0),
+  ALTE: Decimal(0),
+  ANP: Decimal(0),
+  ANTEIL1: Decimal(0),
+  BMG: Decimal(0),
+  BBGKVPV: Decimal(0),
+  BBGRV: Decimal(0),
+  DIFF: Decimal(0),
+  EFA: Decimal(0),
+  FVB: Decimal(0),
+  FVBSO: Decimal(0),
+  FVBZ: Decimal(0),
+  FVBZSO: Decimal(0),
+  GFB: Decimal(0),
+  HBALTE: Decimal(0),
+  HFVB: Decimal(0),
+  HFVBZ: Decimal(0),
+  HFVBZSO: Decimal(0),
+  HOCH: Decimal(0),
   J: 0,
-  JBMG: new BigDecimal(0),
-  JLFREIB: new BigDecimal(0),
-  JLHINZU: new BigDecimal(0),
-  JW: new BigDecimal(0),
+  JBMG: Decimal(0),
+  JLFREIB: Decimal(0),
+  JLHINZU: Decimal(0),
+  JW: Decimal(0),
   K: 0,
-  KFB: new BigDecimal(0),
-  KVSATZAG: new BigDecimal(0),
-  KVSATZAN: new BigDecimal(0),
+  KFB: Decimal(0),
+  KVSATZAG: Decimal(0),
+  KVSATZAN: Decimal(0),
   KZTAB: 0,
-  LSTJAHR: new BigDecimal(0),
-  LSTOSO: new BigDecimal(0),
-  LSTSO: new BigDecimal(0),
-  MIST: new BigDecimal(0),
-  PVSATZAG: new BigDecimal(0),
-  PVSATZAN: new BigDecimal(0),
-  RVSATZAN: new BigDecimal(0),
-  RW: new BigDecimal(0),
-  SAP: new BigDecimal(0),
-  SOLZFREI: new BigDecimal(0),
-  SOLZJ: new BigDecimal(0),
-  SOLZMIN: new BigDecimal(0),
-  SOLZSBMG: new BigDecimal(0),
-  SOLZSZVE: new BigDecimal(0),
-  SOLZVBMG: new BigDecimal(0),
-  ST: new BigDecimal(0),
-  ST1: new BigDecimal(0),
-  ST2: new BigDecimal(0),
-  VBEZB: new BigDecimal(0),
-  VBEZBSO: new BigDecimal(0),
-  VERGL: new BigDecimal(0),
-  VHB: new BigDecimal(0),
-  VKV: new BigDecimal(0),
-  VSP: new BigDecimal(0),
-  VSPN: new BigDecimal(0),
-  VSP1: new BigDecimal(0),
-  VSP2: new BigDecimal(0),
-  VSP3: new BigDecimal(0),
-  W1STKL5: new BigDecimal(0),
-  W2STKL5: new BigDecimal(0),
-  W3STKL5: new BigDecimal(0),
-  X: new BigDecimal(0),
-  Y: new BigDecimal(0),
-  ZRE4: new BigDecimal(0),
-  ZRE4J: new BigDecimal(0),
-  ZRE4VP: new BigDecimal(0),
-  ZTABFB: new BigDecimal(0),
-  ZVBEZ: new BigDecimal(0),
-  ZVBEZJ: new BigDecimal(0),
-  ZVE: new BigDecimal(0),
-  ZX: new BigDecimal(0),
-  ZZX: new BigDecimal(0),
+  LSTJAHR: Decimal(0),
+  LSTOSO: Decimal(0),
+  LSTSO: Decimal(0),
+  MIST: Decimal(0),
+  PVSATZAG: Decimal(0),
+  PVSATZAN: Decimal(0),
+  RVSATZAN: Decimal(0),
+  RW: Decimal(0),
+  SAP: Decimal(0),
+  SOLZFREI: Decimal(0),
+  SOLZJ: Decimal(0),
+  SOLZMIN: Decimal(0),
+  SOLZSBMG: Decimal(0),
+  SOLZSZVE: Decimal(0),
+  SOLZVBMG: Decimal(0),
+  ST: Decimal(0),
+  ST1: Decimal(0),
+  ST2: Decimal(0),
+  VBEZB: Decimal(0),
+  VBEZBSO: Decimal(0),
+  VERGL: Decimal(0),
+  VHB: Decimal(0),
+  VKV: Decimal(0),
+  VSP: Decimal(0),
+  VSPN: Decimal(0),
+  VSP1: Decimal(0),
+  VSP2: Decimal(0),
+  VSP3: Decimal(0),
+  W1STKL5: Decimal(0),
+  W2STKL5: Decimal(0),
+  W3STKL5: Decimal(0),
+  X: Decimal(0),
+  Y: Decimal(0),
+  ZRE4: Decimal(0),
+  ZRE4J: Decimal(0),
+  ZRE4VP: Decimal(0),
+  ZTABFB: Decimal(0),
+  ZVBEZ: Decimal(0),
+  ZVBEZJ: Decimal(0),
+  ZVE: Decimal(0),
+  ZX: Decimal(0),
+  ZZX: Decimal(0),
 };
 
 const DEFAULT_OUTPUTS: Partial<FlatOutputs> = {
@@ -723,10 +723,10 @@ const DEFAULT_OUTPUTS: Partial<FlatOutputs> = {
 
 function MPARA(s: Scope & Record<string, any>): void {
   if (s.KRV < 1) {
-    s.BBGRV = new BigDecimal(96600);
+    s.BBGRV = Decimal(96600);
     s.RVSATZAN = Decimal(0.093);
   }
-  s.BBGKVPV = new BigDecimal(66150);
+  s.BBGKVPV = Decimal(66150);
   s.KVSATZAN = (s.KVZ.div(s.ZAHL2).div(s.ZAHL100)).add(Decimal(0.07));
   s.KVSATZAG = Decimal(0.0125).add(Decimal(0.07));
   if (s.PVS === 1) {
@@ -741,11 +741,11 @@ function MPARA(s: Scope & Record<string, any>): void {
   } else {
     s.PVSATZAN = s.PVSATZAN.sub(s.PVA.mul(Decimal(0.0025)));
   }
-  s.W1STKL5 = new BigDecimal(13785);
-  s.W2STKL5 = new BigDecimal(34240);
-  s.W3STKL5 = new BigDecimal(222260);
-  s.GFB = new BigDecimal(12096);
-  s.SOLZFREI = new BigDecimal(19950);
+  s.W1STKL5 = Decimal(13785);
+  s.W2STKL5 = Decimal(34240);
+  s.W3STKL5 = Decimal(222260);
+  s.GFB = Decimal(12096);
+  s.SOLZFREI = Decimal(19950);
 }
 
 function MRE4JL(s: Scope & Record<string, any>): void {
@@ -796,9 +796,9 @@ function MRE4(s: Scope & Record<string, any>): void {
       }
     }
     if (s.LZZ === 1) {
-      s.VBEZB = (s.VBEZM.mul(BigDecimal.valueOf (s.ZMVB))).add(s.VBEZS);
-      s.HFVB = at(s.TAB2, s.J).div(s.ZAHL12).mul(BigDecimal.valueOf (s.ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP);
-      s.FVBZ = at(s.TAB3, s.J).div(s.ZAHL12).mul(BigDecimal.valueOf (s.ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP);
+      s.VBEZB = (s.VBEZM.mul(Decimal(s.ZMVB))).add(s.VBEZS);
+      s.HFVB = at(s.TAB2, s.J).div(s.ZAHL12).mul(Decimal(s.ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP);
+      s.FVBZ = at(s.TAB3, s.J).div(s.ZAHL12).mul(Decimal(s.ZMVB)).toDecimalPlaces(0, Decimal.ROUND_UP);
     } else {
       s.VBEZB = ((s.VBEZM.mul(s.ZAHL12)).add(s.VBEZS)).toDecimalPlaces(2, Decimal.ROUND_DOWN);
       s.HFVB = at(s.TAB2, s.J);
@@ -894,15 +894,15 @@ function MZTABFB(s: Scope & Record<string, any>): void {
   }
   if (s.STKL < 6) {
     if (s.ZVBEZ.cmp(Decimal(0)) > 0) {
-      if ((s.ZVBEZ.sub(s.FVBZ)).cmp(BigDecimal.valueOf (102)) < 0) {
+      if ((s.ZVBEZ.sub(s.FVBZ)).cmp(Decimal(102)) < 0) {
         s.ANP = (s.ZVBEZ.sub(s.FVBZ)).toDecimalPlaces(0, Decimal.ROUND_UP);
       } else {
-        s.ANP = BigDecimal.valueOf (102);
+        s.ANP = Decimal(102);
       }
     }
   } else {
-    s.FVBZ = BigDecimal.valueOf (0);
-    s.FVBZSO = BigDecimal.valueOf (0);
+    s.FVBZ = Decimal(0);
+    s.FVBZSO = Decimal(0);
   }
   if (s.STKL < 6) {
     if (s.ZRE4.cmp(s.ZVBEZ) > 0) {
@@ -915,25 +915,25 @@ function MZTABFB(s: Scope & Record<string, any>): void {
   }
   s.KZTAB = 1;
   if (s.STKL === 1) {
-    s.SAP = BigDecimal.valueOf (36);
-    s.KFB = (s.ZKF.mul(BigDecimal.valueOf (9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+    s.SAP = Decimal(36);
+    s.KFB = (s.ZKF.mul(Decimal(9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
   } else {
     if (s.STKL === 2) {
-      s.EFA = BigDecimal.valueOf (4260);
-      s.SAP = BigDecimal.valueOf (36);
-      s.KFB = (s.ZKF.mul(BigDecimal.valueOf (9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+      s.EFA = Decimal(4260);
+      s.SAP = Decimal(36);
+      s.KFB = (s.ZKF.mul(Decimal(9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
     } else {
       if (s.STKL === 3) {
         s.KZTAB = 2;
-        s.SAP = BigDecimal.valueOf (36);
-        s.KFB = (s.ZKF.mul(BigDecimal.valueOf (9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+        s.SAP = Decimal(36);
+        s.KFB = (s.ZKF.mul(Decimal(9600))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
       } else {
         if (s.STKL === 4) {
-          s.SAP = BigDecimal.valueOf (36);
-          s.KFB = (s.ZKF.mul(BigDecimal.valueOf (4800))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+          s.SAP = Decimal(36);
+          s.KFB = (s.ZKF.mul(Decimal(4800))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
         } else {
           if (s.STKL === 5) {
-            s.SAP = BigDecimal.valueOf (36);
+            s.SAP = Decimal(36);
             s.KFB = Decimal(0);
           } else {
             s.KFB = Decimal(0);
@@ -1040,10 +1040,10 @@ function MST5_6(s: Scope & Record<string, any>): void {
     s.ZX = s.W2STKL5;
     UP5_6(s);
     if (s.ZZX.cmp(s.W3STKL5) > 0) {
-      s.ST = (s.ST.add((s.W3STKL5.sub(s.W2STKL5)).mul(BigDecimal.valueOf (0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
-      s.ST = (s.ST.add((s.ZZX.sub(s.W3STKL5)).mul(BigDecimal.valueOf (0.45)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+      s.ST = (s.ST.add((s.W3STKL5.sub(s.W2STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+      s.ST = (s.ST.add((s.ZZX.sub(s.W3STKL5)).mul(Decimal(0.45)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
     } else {
-      s.ST = (s.ST.add((s.ZZX.sub(s.W2STKL5)).mul(BigDecimal.valueOf (0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+      s.ST = (s.ST.add((s.ZZX.sub(s.W2STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
     }
   } else {
     s.ZX = s.ZZX;
@@ -1052,7 +1052,7 @@ function MST5_6(s: Scope & Record<string, any>): void {
       s.VERGL = s.ST;
       s.ZX = s.W1STKL5;
       UP5_6(s);
-      s.HOCH = (s.ST.add((s.ZZX.sub(s.W1STKL5)).mul(BigDecimal.valueOf (0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+      s.HOCH = (s.ST.add((s.ZZX.sub(s.W1STKL5)).mul(Decimal(0.42)))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
       if (s.HOCH.cmp(s.VERGL) < 0) {
         s.ST = s.HOCH;
       } else {
@@ -1063,14 +1063,14 @@ function MST5_6(s: Scope & Record<string, any>): void {
 }
 
 function UP5_6(s: Scope & Record<string, any>): void {
-  s.X = (s.ZX.mul(BigDecimal.valueOf (1.25))).toDecimalPlaces(2, Decimal.ROUND_DOWN);
+  s.X = (s.ZX.mul(Decimal(1.25))).toDecimalPlaces(2, Decimal.ROUND_DOWN);
   UPTAB25(s);
   s.ST1 = s.ST;
-  s.X = (s.ZX.mul(BigDecimal.valueOf (0.75))).toDecimalPlaces(2, Decimal.ROUND_DOWN);
+  s.X = (s.ZX.mul(Decimal(0.75))).toDecimalPlaces(2, Decimal.ROUND_DOWN);
   UPTAB25(s);
   s.ST2 = s.ST;
   s.DIFF = (s.ST1.sub(s.ST2)).mul(s.ZAHL2);
-  s.MIST = (s.ZX.mul(BigDecimal.valueOf (0.14))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+  s.MIST = (s.ZX.mul(Decimal(0.14))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
   if (s.MIST.cmp(s.DIFF) > 0) {
     s.ST = s.MIST;
   } else {
@@ -1081,8 +1081,8 @@ function UP5_6(s: Scope & Record<string, any>): void {
 function MSOLZ(s: Scope & Record<string, any>): void {
   s.SOLZFREI = (s.SOLZFREI.mul(Decimal(s.KZTAB)));
   if (s.JBMG.cmp(s.SOLZFREI) > 0) {
-    s.SOLZJ = (s.JBMG.mul(BigDecimal.valueOf (5.5))).div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
-    s.SOLZMIN = (s.JBMG.sub(s.SOLZFREI)).mul(BigDecimal.valueOf (11.9)).div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
+    s.SOLZJ = (s.JBMG.mul(Decimal(5.5))).div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
+    s.SOLZMIN = (s.JBMG.sub(s.SOLZFREI)).mul(Decimal(11.9)).div(s.ZAHL100).toDecimalPlaces(2, Decimal.ROUND_DOWN);
     if (s.SOLZMIN.cmp(s.SOLZJ) < 0) {
       s.SOLZJ = s.SOLZMIN;
     }
@@ -1235,28 +1235,28 @@ function UPTAB25(s: Scope & Record<string, any>): void {
   if (s.X.cmp(s.GFB.add(s.ZAHL1)) < 0) {
     s.ST = Decimal(0);
   } else {
-    if (s.X.cmp(BigDecimal.valueOf (17444)) < 0) {
+    if (s.X.cmp(Decimal(17444)) < 0) {
       s.Y = (s.X.sub(s.GFB)).div(s.ZAHL10000).toDecimalPlaces(6, Decimal.ROUND_DOWN);
-      s.RW = s.Y.mul(BigDecimal.valueOf (932.30));
-      s.RW = s.RW.add(BigDecimal.valueOf (1400));
+      s.RW = s.Y.mul(Decimal(932.30));
+      s.RW = s.RW.add(Decimal(1400));
       s.ST = (s.RW.mul(s.Y)).toDecimalPlaces(0, Decimal.ROUND_DOWN);
     } else {
-      if (s.X.cmp(BigDecimal.valueOf (68481)) < 0) {
-        s.Y = (s.X.sub(BigDecimal.valueOf (17443))).divide (s.ZAHL10000, 6, Decimal.ROUND_DOWN);
-        s.RW = s.Y.mul(BigDecimal.valueOf (176.64));
-        s.RW = s.RW.add(BigDecimal.valueOf (2397));
+      if (s.X.cmp(Decimal(68481)) < 0) {
+        s.Y = (s.X.sub(Decimal(17443))).div(s.ZAHL10000).toDecimalPlaces(6, Decimal.ROUND_DOWN);
+        s.RW = s.Y.mul(Decimal(176.64));
+        s.RW = s.RW.add(Decimal(2397));
         s.RW = s.RW.mul(s.Y);
-        s.ST = (s.RW.add(BigDecimal.valueOf (1015.13))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+        s.ST = (s.RW.add(Decimal(1015.13))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
       } else {
-        if (s.X.cmp(BigDecimal.valueOf (277826)) < 0) {
-          s.ST = ((s.X.mul(BigDecimal.valueOf (0.42))).sub(BigDecimal.valueOf (10911.92))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+        if (s.X.cmp(Decimal(277826)) < 0) {
+          s.ST = ((s.X.mul(Decimal(0.42))).sub(Decimal(10911.92))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
         } else {
-          s.ST = ((s.X.mul(BigDecimal.valueOf (0.45))).sub(BigDecimal.valueOf (19246.67))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
+          s.ST = ((s.X.mul(Decimal(0.45))).sub(Decimal(19246.67))).toDecimalPlaces(0, Decimal.ROUND_DOWN);
         }
       }
     }
   }
-  s.ST = s.ST.mul(BigDecimal.valueOf (s.KZTAB));
+  s.ST = s.ST.mul(Decimal(s.KZTAB));
 }
 
 export function computePAP(inputs: Partial<PapInputs>): PapOutputs {
