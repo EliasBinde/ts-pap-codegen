@@ -1,11 +1,3 @@
-// ===== test-cases.pretty.ts =====
-//
-// Uses the *pretty naming* version of the generated PAP module.
-//
-// IMPORTANT:
-// - This assumes you generated pap.ts with opts.pretty=true and your naming map.
-// - The exported types/names will now be pretty (e.g. PapInputs has grossWageCents, payPeriod, taxClass, ...)
-
 import {
     computePAP,
     Decimal,
@@ -45,24 +37,20 @@ type Case = {
     inputs: Partial<PapInputs>;
 };
 
-// A sane default setup (monthly, class I, statutory insurance)
 const BASE: Partial<PapInputs> = {
-    payPeriod: 2,        // 2 = month
-    taxClass: 1,         // 1 = I
-    religionCode: 1,     // any non-zero triggers church-tax base calc
+    payPeriod: 2,
+    taxClass: 1,
+    religionCode: 1,
 
-    // statutory health path
     isPrivateHealthInsured: 0,
-    healthAddOnRatePct: Decimal(2.5), // 2.50%
+    healthAddOnRatePct: Decimal(2.5),
     isSaxonyCareRules: 0,
     isChildlessCareSurcharge: 0,
     careDiscountChildren: Decimal(0),
 
-    // insured in public pension + unemployment
     noPublicPensionInsurance: 0,
     noUnemploymentInsurance: 0,
 
-    // common optional defaults
     childAllowance: Decimal(0),
 };
 
@@ -86,7 +74,7 @@ const cases: Case[] = [
         name: "C) Weekly payroll: 800€ gross/week (payPeriod=3)",
         inputs: {
             ...BASE,
-            payPeriod: 3, // week
+            payPeriod: 3,
             grossWageCents: cents(800),
         },
     },
@@ -143,7 +131,6 @@ const cases: Case[] = [
 
             oneTimePayCents: cents(5000),
 
-            // required for one-time pay logic (spec note)
             annualGrossCents: cents(3500 * 12),
             annualPensionCents: cents(0),
             oneTimePensionCents: cents(0),

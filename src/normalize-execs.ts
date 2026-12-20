@@ -1,4 +1,3 @@
-// src/normalize-execs.ts
 import type { PapNormalized } from "./parsexml.ts";
 import { cleanWs } from "./xml/util.ts";
 
@@ -53,17 +52,14 @@ function findMatchingParen(s: string, openIndex: number): number {
 function normalizeEqualityOps(t: string): string {
     let s = t;
 
-    // normalize spaced variants
     s = s.replace(/!\s*=\s*=\s*=/g, "!==");
     s = s.replace(/=\s*=\s*=/g, "===");
     s = s.replace(/!\s*=\s*=/g, "!=");
     s = s.replace(/=\s*=/g, "==");
 
-    // repair overlong runs from earlier buggy passes
     s = s.replace(/!={3,}/g, "!==");
     s = s.replace(/={4,}/g, "===");
 
-    // protect strict ops, then upgrade loose
     s = s.replace(/!==/g, "__NEQ3__").replace(/===/g, "__EQ3__");
     s = s.replace(/!=/g, "!==").replace(/==/g, "===");
     s = s.replace(/__NEQ3__/g, "!==").replace(/__EQ3__/g, "===");
@@ -80,7 +76,7 @@ function normalizeBigDecimalValueOf(t: string): string {
         if (idx === -1) break;
 
         let open = idx + "BigDecimal.valueOf".length;
-        while (s.charAt(open) === " ") open++; // allow "valueOf ("
+        while (s.charAt(open) === " ") open++;
 
         if (s.charAt(open) !== "(") {
             from = idx + 1;
@@ -107,31 +103,26 @@ function normalizeCmpComparisons(t: string): string {
         const idx = s.indexOf(".cmp(", from);
         if (idx === -1) break;
 
-        // scan backwards to find the left expression start
         const leftEnd = idx;
         let leftStart = leftEnd - 1;
         while (leftStart >= 0) {
             const ch = s.charAt(leftStart);
-            // allow identifiers, dots, brackets, parens
             if (!/[\w.\]\)\[]/.test(ch)) break;
             leftStart--;
         }
         leftStart++;
 
-        const open = idx + ".cmp".length; // points at '('
+        const open = idx + ".cmp".length;
         const close = findMatchingParen(s, open);
         if (close === -1) {
-            // malformed; move on
             from = idx + 5;
             continue;
         }
 
         const tail = s.slice(close + 1);
 
-        // must be directly compared to -1/0/1
         const m = /^\s*(===|!==|==|!=|<=|>=|<|>)\s*(-?1|0|1)\b/.exec(tail);
         if (!m) {
-            // not a cmp-comparison pattern; skip past this .cmp(
             from = idx + 5;
             continue;
         }
@@ -164,7 +155,6 @@ function normalizeCmpComparisons(t: string): string {
         const after = tail.slice(m[0].length);
         s = before + repl + after;
 
-        // continue scanning after the replacement we just inserted
         from = (before + repl).length;
     }
 
@@ -178,7 +168,6 @@ function normalizeJavaBigDecimalCtor(t: string): string {
         const idx = s.indexOf("new", from);
         if (idx === -1) break;
 
-        // match "new BigDecimal" or "new java.math.BigDecimal"
         const head = s.slice(idx);
         const m = /^new\s+(?:java\.math\.)?BigDecimal\s*/.exec(head);
         if (!m) {
@@ -186,7 +175,7 @@ function normalizeJavaBigDecimalCtor(t: string): string {
             continue;
         }
 
-        const open = idx + m[0].length; // should point at '('
+        const open = idx + m[0].length;
         if (s.charAt(open) !== "(") {
             from = open + 1;
             continue;
@@ -210,27 +199,22 @@ function normalizeJavaBigDecimalCalls(s: string): string {
     t = normalizeJavaBigDecimalCtor(t);
 
 
-    // constants
     t = t.replace(/\bBigDecimal\.ZERO\b/g, "Decimal(0)");
     t = t.replace(/\bBigDecimal\.ONE\b/g, "Decimal(1)");
 
-    // rounding constants
     t = t.replace(/\bBigDecimal\.ROUND_DOWN\b/g, "Decimal.ROUND_DOWN");
     t = t.replace(/\bBigDecimal\.ROUND_UP\b/g, "Decimal.ROUND_UP");
 
-    // BigDecimal.valueOf(x.longValue()) -> x.trunc()
     t = t.replace(
         /\bBigDecimal\.valueOf\s*\(\s*([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[[^\]]+\])*)\s*\.\s*(?:longValue|intValue|shortValue|byteValue)\s*\(\s*\)\s*\)\b/g,
         "$1.trunc()"
     );
 
-    // Decimal(x.longValue()) -> x.trunc()
     t = t.replace(
         /\bDecimal\s*\(\s*([^()]+?)\s*\.\s*(?:longValue|intValue|shortValue|byteValue)\s*\(\s*\)\s*\)\b/g,
         "$1.trunc()"
     );
 
-    // BigDecimal.valueOf(...)
     t = normalizeBigDecimalValueOf(t);
     t = normalizeDecimalCtorWithIntegerValueCalls(t);
 
@@ -245,7 +229,7 @@ function normalizeDecimalCtorWithIntegerValueCalls(t: string): string {
         const idx = s.indexOf("Decimal(", from);
         if (idx === -1) break;
 
-        const open = idx + "Decimal".length; // points to '('
+        const open = idx + "Decimal".length;
         if (s.charAt(open) !== "(") {
             from = idx + 7;
             continue;
@@ -256,7 +240,6 @@ function normalizeDecimalCtorWithIntegerValueCalls(t: string): string {
 
         const inner = cleanWs(s.slice(open + 1, close));
 
-        // match "<expr>.longValue()" / intValue / ...
         const m = /^(.+?)\s*\.\s*(longValue|intValue|shortValue|byteValue)\s*\(\s*\)\s*$/.exec(inner);
         if (!m) {
             from = close + 1;
@@ -275,15 +258,6 @@ function normalizeDecimalCtorWithIntegerValueCalls(t: string): string {
 }
 
 
-/**
- * Java BigDecimal divide/setScale/add/subtract/multiply -> Decimal.js chain.
- *
- * IMPORTANT: do NOT do any blind `.divide(` -> `.div(` here.
- * We rewrite:
- *  - x.divide(y, scale, ROUND_*) -> x.div(y).toDecimalPlaces(scale, ROUND_*)
- *  - x.divide(y) -> x.div(y)
- * (and we accept y containing parentheses, e.g. Decimal(KZTAB))
- */
 function normalizeBigDecimalOps(t: string): string {
     let s = t;
 
@@ -292,13 +266,11 @@ function normalizeBigDecimalOps(t: string): string {
         "$1.toDecimalPlaces($2, Decimal.ROUND_$3)"
     );
 
-    // allow divisor expression with parentheses: use [^,]+ instead of [^,()]+
     s = s.replace(
         /([A-Za-z_][\w.\[\]\(\)]+?)\s*\.\s*divide\s*\(\s*([^,]+?)\s*,\s*(\d+)\s*,\s*Decimal\.ROUND_(DOWN|UP)\s*\)/g,
         "$1.div($2).toDecimalPlaces($3, Decimal.ROUND_$4)"
     );
 
-    // single-arg divide (simple cases) — still useful
     s = s.replace(
         /([A-Za-z_][\w.\[\]\(\)]+?)\s*\.\s*divide\s*\(\s*([^)]+?)\s*\)/g,
         "$1.div($2)"
@@ -322,13 +294,6 @@ function normalizeBigDecimalOps(t: string): string {
     return s;
 }
 
-/**
- * A paren-aware conversion for any remaining *single-argument* `.divide(expr)` calls.
- * This catches nested cases that regex misses (e.g. KVZ.div(...).divide(ZAHL100)).
- *
- * It will NOT touch multi-arg divides (comma at top level), so 3-arg Java divides
- * remain for normalizeBigDecimalOps to handle.
- */
 function normalizeRemainingSingleArgDivideToDiv(t: string): string {
     let s = t;
     let from = 0;
@@ -351,7 +316,6 @@ function normalizeRemainingSingleArgDivideToDiv(t: string): string {
 
         const inner = s.slice(open + 1, close);
 
-        // detect top-level comma (multi-arg call) and skip those
         let depth = 0;
         let topComma = false;
         for (let i = 0; i < inner.length; i++) {
@@ -365,9 +329,8 @@ function normalizeRemainingSingleArgDivideToDiv(t: string): string {
         }
 
         if (!topComma) {
-            // `.divide` -> `.div` (keep the same "(...)")
             s = s.slice(0, idx) + ".div" + s.slice(open);
-            from = idx + 4; // after ".div"
+            from = idx + 4;
         } else {
             from = close + 1;
         }
@@ -379,7 +342,6 @@ function normalizeRemainingSingleArgDivideToDiv(t: string): string {
 function normalizeDotOpsEverywhere(t: string): string {
     let s = t;
 
-    // Safe dot-op rewrites ONLY. Never touch divide here.
     s = s.replace(/\.\s*multiply\s*\(/g, ".mul(");
     s = s.replace(/\.\s*subtract\s*\(/g, ".sub(");
     s = s.replace(/\.\s*add\s*\(/g, ".add(");
@@ -405,16 +367,11 @@ function normalizeArrayInitializer(t: string): string {
 function normalizeSyntacticWhitespace(t: string): string {
     let s = t;
 
-    // Normalize comma spacing
     s = s.replace(/\s*,\s*/g, ", ");
 
-    // Normalize boolean ops
     s = s.replace(/\s*&&\s*/g, " && ");
     s = s.replace(/\s*\|\|\s*/g, " || ");
 
-    // Optional: remove spaces just inside parentheses, but KEEP outside spacing intact:
-    // "(  x" -> "(x", "x  )" -> "x)"
-    // This won't turn "= (" into "=("
     s = s.replace(/\(\s+/g, "(");
     s = s.replace(/\s+\)/g, ")");
 
@@ -424,7 +381,6 @@ function normalizeSyntacticWhitespace(t: string): string {
 function normalizeAssignmentWhitespace(t: string): string {
     let s = t;
 
-    // Protect comparison operators and strict equality
     s = s
         .replace(/!==/g, "__NEQ3__")
         .replace(/===/g, "__EQ3__")
@@ -433,10 +389,8 @@ function normalizeAssignmentWhitespace(t: string): string {
         .replace(/!=/g, "__NEQ2__")
         .replace(/==/g, "__EQ2__");
 
-    // Normalize single '=' spacing (assignments)
     s = s.replace(/\s*=\s*/g, " = ");
 
-    // Restore protected operators
     s = s
         .replace(/__NEQ3__/g, "!==")
         .replace(/__EQ3__/g, "===")
@@ -449,8 +403,6 @@ function normalizeAssignmentWhitespace(t: string): string {
 }
 
 function normalizeEqParenSpacing(t: string): string {
-    // Only touches assignment-like "=(", not "==(" etc.
-    // We'll protect comparison operators first (same trick as earlier).
     let s = t;
 
     s = s
@@ -461,7 +413,6 @@ function normalizeEqParenSpacing(t: string): string {
         .replace(/!=/g, "__NEQ2__")
         .replace(/==/g, "__EQ2__");
 
-    // Now it's safe to normalize "=("
     s = s.replace(/\s*=\s*\(/g, " = (");
 
     s = s
@@ -475,10 +426,6 @@ function normalizeEqParenSpacing(t: string): string {
     return s;
 }
 
-/**
- * Normalize Java-ish expressions from PAP XML into clean Decimal.js-ish expressions.
- * Goal: produce valid output without relying on a post-hoc "leftovers detector".
- */
 function normalizeExecString(exec: string): string {
     let t = cleanWs(exec);
 

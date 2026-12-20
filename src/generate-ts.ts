@@ -1,16 +1,8 @@
-// ===== src/generate-ts.ts =====
 import type { PapNormalized } from "./parsexml.ts";
 
-/**
- * Generate a runnable TypeScript module from the normalized PAP JSON.
- * Assumptions:
- * - out is already normalized (Decimal(...) etc), so we treat exec/expr as "TS-ish"
- * - We generate ONE public function: computePAP(inputs) -> outputs grouped by OUTPUTS/@type
- * - Everything lives in one mutable scope object `s`
- */
 export type GenerateTsOptions = {
     pretty?: boolean;
-    naming?: Record<string, string>; // PAP_NAME -> prettyName
+    naming?: Record<string, string>;
 };
 
 export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): string {
@@ -35,7 +27,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
         for (const v of outs) knownVarNames.add(String(v?.["@_name"] ?? ""));
     }
 
-    // reserved identifiers we should never prefix with s.
     const reserved = new Set<string>([
         "Decimal",
         "Math",
@@ -83,7 +74,7 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
         return /^[A-Za-z_]\w*$/.test(s);
     }
 
-    const usedPretty = new Map<string, string>(); // pretty -> original
+    const usedPretty = new Map<string, string>();
 
     function nameOf(original: string): string {
         if (!pretty) return original;
@@ -152,18 +143,12 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     }
 
     function rewriteTables(e: string): string {
-        // Ensure array indexing isn't "possibly undefined" in TS.
-        // Works because PAP tables are bounded and we prefer throwing on generator/runtime bugs.
         return e
             .replace(/\bs\.(TAB[1-5])\s*\[\s*s\.J\s*\]/g, "at(s.$1, s.J)")
             .replace(/\bs\.(TAB[1-5])\s*\[\s*s\.K\s*\]/g, "at(s.$1, s.K)");
     }
 
     function rewriteExpr(expr: string): string {
-        // Prefix known variables/constants with `s.`.
-        // - Do NOT touch reserved keywords/builtins
-        // - Do NOT touch method names
-        // - Do NOT touch property names after a dot (e.g. Decimal.ROUND_DOWN, foo.add)
         const prefixed = expr.replace(/\b[A-Za-z_]\w*\b/g, (name, offset) => {
             if (reserved.has(name)) return name;
             if (methodNames.has(name)) return name;
@@ -189,7 +174,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
 
         if (stmt.kind === "EVAL") {
             const exec = String(stmt.exec ?? "");
-            // Expected normalized form: "NAME = RHS"
             const m = /^\s*([A-Za-z_]\w*)\s*=\s*([\s\S]+?)\s*$/.exec(exec);
             if (!m) {
                 return `${indent}// UNPARSED EVAL: ${exec.replace(/\n/g, " ")}\n`;
@@ -244,7 +228,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
 
     const lines: string[] = [];
 
-    // ---- Header/runtime (FIXED typings)
     lines.push(`/* eslint-disable @typescript-eslint/no-explicit-any */`);
     lines.push(`// AUTO-GENERATED from PAP XML (normalized JSON)`);
     lines.push(`// This file is generated; edits may be overwritten.`);
@@ -271,7 +254,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`}`);
     lines.push(``);
 
-    // ---- Input type (pretty names if enabled)
     lines.push(`export type PapInputs = {`);
     for (const v of inputs) {
         const orig = String(v?.["@_name"] ?? "");
@@ -283,7 +265,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Outputs type: grouped by XML OUTPUTS block type (pretty names if enabled)
     for (const [type, names] of outputTypeToNames.entries()) {
         const iface = `PapOutputs_${safeIdent(type)}`;
         lines.push(`export type ${iface} = {`);
@@ -304,9 +285,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Internals / constants types (kept internal, unchanged names)
-    // NOTE: We intentionally do NOT rename internal state or constants in codegen,
-    //       because expressions are emitted against PAP identifiers.
     lines.push(`type Internals = {`);
     for (const v of internals) {
         const name = String(v?.["@_name"] ?? "");
@@ -344,7 +322,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`type Scope = Internals & Constants & FlatOutputs;`);
     lines.push(``);
 
-    // ---- Constants init
     lines.push(`const CONST: Constants = {`);
     for (const v of constants) {
         const name = String(v?.["@_name"] ?? "");
@@ -360,7 +337,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Defaults init (note: defaults use PAP/original names)
     lines.push(`const DEFAULT_INPUTS: Record<string, any> = {`);
     for (const v of inputs) {
         const name = String(v?.["@_name"] ?? "");
@@ -390,7 +366,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`};`);
     lines.push(``);
 
-    // ---- Methods
     for (const m of methods) {
         const name = String(m?.name ?? "").trim();
         if (!name) continue;
@@ -401,7 +376,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
         lines.push(``);
     }
 
-    // ---- Main compute function
     lines.push(`export function computePAP(inputs: Partial<PapInputs>): PapOutputs {`);
     lines.push(`  // required input checks (accept pretty or raw keys)`);
     for (const req of requiredInputs) {
@@ -418,7 +392,6 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     }
     lines.push(``);
 
-    // Build scope using PAP names
     lines.push(`  const s: (Scope & Record<string, any>) = {`);
     lines.push(`    ...(CONST as any),`);
     lines.push(`    ...(DEFAULT_OUTPUTS as any),`);
@@ -427,17 +400,14 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
     lines.push(`  } as any;`);
     lines.push(``);
 
-    // Apply user inputs: accept both raw PAP keys and pretty keys (pretty wins)
     lines.push(`  // apply user inputs (raw PAP keys and/or pretty keys if enabled)`);
     for (const v of inputs) {
         const orig = String(v?.["@_name"] ?? "");
         if (!orig) continue;
         const p = nameOf(orig);
 
-        // raw assignment
         lines.push(`  if ((inputs as any).${orig} != null) (s as any).${orig} = (inputs as any).${orig};`);
 
-        // pretty assignment wins if present
         if (pretty && p !== orig) {
             lines.push(`  if ((inputs as any).${p} != null) (s as any).${orig} = (inputs as any).${p};`);
         }
