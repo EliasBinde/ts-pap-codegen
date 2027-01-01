@@ -176,7 +176,7 @@ export function generateTs(out: PapNormalized, opts: GenerateTsOptions = {}): st
             const exec = String(stmt.exec ?? "");
             const m = /^\s*([A-Za-z_]\w*)\s*=\s*([\s\S]+?)\s*$/.exec(exec);
             if (!m) {
-                return `${indent}// UNPARSED EVAL: ${exec.replace(/\n/g, " ")}\n`;
+                throw new Error(`Cannot translate EVAL: ${exec}`);
             }
             const lhs = m[1]!;
             const rhs = m[2]!;
